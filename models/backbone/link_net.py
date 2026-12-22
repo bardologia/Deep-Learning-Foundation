@@ -9,15 +9,7 @@ from ..blocks                    import FeatureGeometry, LayerFactory, OutputHea
 
 class ResidualEncoderBlock(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        dropout:         float = 0.0,
-        activation:      str   = "relu",
-        normalization:   str   = "batch",
-        bias:            bool  = False,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
         layers = [
             nn.Conv2d(
@@ -61,15 +53,7 @@ class ResidualEncoderBlock(nn.Module):
 
 class BottleneckDecoderBlock(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:    int,
-        output_channels:   int,
-        compression_ratio: int   = 4,
-        activation:        str   = "relu",
-        normalization:     str   = "batch",
-        bias:              bool  = False,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, compression_ratio: int = 4, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
         compressed_channels = max(1, input_channels // compression_ratio)
         self.layers = nn.Sequential(

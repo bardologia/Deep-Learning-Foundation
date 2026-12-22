@@ -52,18 +52,7 @@ class ActivationXrayPlots(PlotBase):
 
         ax.annotate(short, xy=(depth[pick], values[pick]), xytext=(4, 6), textcoords="offset points", fontsize=7, color="0.25")
 
-    def _depth_series(
-        self,
-        stats      : list[dict],
-        values     : list[float | None],
-        ylabel     : str,
-        title      : str,
-        path       : Path,
-        log        : bool = False,
-        references : tuple = (),
-        flagged    : dict[str, str] | None = None,
-        annotate_min : bool = False,
-    ) -> Path:
+    def _depth_series(self, stats: list[dict], values: list[float | None], ylabel: str, title: str, path: Path, log: bool = False, references: tuple = (), flagged: dict[str, str] | None = None, annotate_min: bool = False) -> Path:
         self._apply_style()
 
         series = np.array([np.nan if v is None else float(v) for v in values], dtype=np.float64)

@@ -16,15 +16,7 @@ from tools.runtime.reproducibility                 import Reproducibility
 
 class TrainingPipeline:
 
-    def __init__(
-        self,
-        trainer_config  : BackboneTrainerConfig,
-        dataset_config  : DatasetConfig,
-        backbone_name   : str,
-        model_config    = None,
-        seed            : int = 0,
-        run_name        : str | None = None,
-    ) -> None:
+    def __init__(self, trainer_config: BackboneTrainerConfig, dataset_config: DatasetConfig, backbone_name: str, model_config = None, seed: int = 0, run_name: str | None = None) -> None:
         self.trainer_config  = trainer_config
         self.dataset_config  = dataset_config
         self.backbone_name   = backbone_name

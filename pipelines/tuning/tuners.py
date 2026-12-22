@@ -411,19 +411,7 @@ class TrialCheckpoints:
 
 class Tuner:
 
-    def __init__(
-        self,
-        model_name          : str,
-        model_config_cls,
-        base_trainer_config,
-        base_dataset_config,
-        training,
-        tune_cfg,
-        log_dir             : str,
-        logger,
-        emit_trial_docs     : bool = False,
-        worker_index        : int  = 0,
-    ) -> None:
+    def __init__(self, model_name: str, model_config_cls, base_trainer_config, base_dataset_config, training, tune_cfg, log_dir: str, logger, emit_trial_docs: bool = False, worker_index: int = 0) -> None:
         self.model_name          = model_name
         self.model_config_cls    = model_config_cls
         self.base_trainer_config = base_trainer_config

@@ -11,16 +11,7 @@ from ..blocks                    import ConvNormAct, LayerFactory, OutputHeadMix
 
 class ASPP(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        atrous_rates:    tuple,
-        dropout:         float,
-        activation:      str,
-        normalization:   str,
-        bias:            bool,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, atrous_rates: tuple, dropout: float, activation: str, normalization: str, bias: bool):
         super().__init__()
         self.branches = nn.ModuleList([ConvNormAct(input_channels, output_channels, kernel_size=1, activation=activation, normalization=normalization, bias=bias)])
 

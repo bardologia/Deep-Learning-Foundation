@@ -18,17 +18,7 @@ from tools.runtime.run_tag     import RunTag
 
 class CrossValidationReport:
 
-    def __init__(
-        self,
-        base_records     : list[TrialRecord],
-        records_by_split : dict[str, list[TrialRecord]],
-        planner          : FoldPlanner,
-        out_dir          : Path,
-        model_name       : str,
-        embed_images     : bool,
-        logger           : Logger,
-        seed_dispersion  : dict | None = None,
-    ) -> None:
+    def __init__(self, base_records: list[TrialRecord], records_by_split: dict[str, list[TrialRecord]], planner: FoldPlanner, out_dir: Path, model_name: str, embed_images: bool, logger: Logger, seed_dispersion: dict | None = None) -> None:
         self.base_records     = base_records
         self.records_by_split = records_by_split
         self.planner          = planner

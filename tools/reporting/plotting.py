@@ -110,27 +110,7 @@ class PlotBase:
         cmap.set_bad(color=bad_color)
         return cmap
 
-    def _imshow_figure(
-        self,
-        data           : np.ndarray,
-        *,
-        x_label        : str,
-        y_label        : str,
-        title          : str,
-        cmap,
-        vmin           : float | None        = None,
-        vmax           : float | None        = None,
-        extent         : list | None         = None,
-        origin         : str                 = "upper",
-        colorbar_label : str                 = "",
-        interpolation  : str | None          = "nearest",
-        aspect         : str                 = "auto",
-        figsize        : Tuple[float, float] = (6.2, 4.4),
-        discrete       : bool                = False,
-        levels         : List[int] | None    = None,
-        text_overlay   : str | None          = None,
-        path           : Path | None         = None,
-    ):
+    def _imshow_figure(self, data: np.ndarray, *, x_label: str, y_label: str, title: str, cmap, vmin: float | None = None, vmax: float | None = None, extent: list | None = None, origin: str = "upper", colorbar_label: str = "", interpolation: str | None = "nearest", aspect: str = "auto", figsize: Tuple[float, float] = (6.2, 4.4), discrete: bool = False, levels: List[int] | None = None, text_overlay: str | None = None, path: Path | None = None):
         self._apply_style()
 
         if not discrete and np.issubdtype(np.asarray(data).dtype, np.floating):

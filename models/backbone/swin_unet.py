@@ -11,14 +11,7 @@ from ..blocks                    import AttentionMath, DropPath, FeatureGeometry
 
 class WindowAttention(nn.Module):
 
-    def __init__(
-        self,
-        embedding_dim:     int,
-        window_size:       int,
-        num_heads:         int,
-        dropout:           float = 0.0,
-        attention_dropout: float = 0.0,
-    ):
+    def __init__(self, embedding_dim: int, window_size: int, num_heads: int, dropout: float = 0.0, attention_dropout: float = 0.0):
         super().__init__()
         self.window_size = window_size
         self.num_heads   = num_heads
@@ -74,18 +67,7 @@ class WindowAttention(nn.Module):
 
 class SwinTransformerBlock(nn.Module):
 
-    def __init__(
-        self,
-        embedding_dim:     int,
-        num_heads:         int,
-        window_size:       int   = 7,
-        shift_size:        int   = 0,
-        mlp_ratio:         float = 4.0,
-        dropout:           float = 0.0,
-        attention_dropout: float = 0.0,
-        ffn_activation:    str   = "gelu",
-        drop_path_rate:    float = 0.0,
-    ):
+    def __init__(self, embedding_dim: int, num_heads: int, window_size: int = 7, shift_size: int = 0, mlp_ratio: float = 4.0, dropout: float = 0.0, attention_dropout: float = 0.0, ffn_activation: str = "gelu", drop_path_rate: float = 0.0):
         super().__init__()
         self.window_size   = window_size
         self.shift_size    = shift_size
@@ -255,18 +237,7 @@ class PatchExpanding(nn.Module):
 
 class SwinStage(nn.Module):
 
-    def __init__(
-        self,
-        embedding_dim:     int,
-        depth:             int,
-        num_heads:         int,
-        window_size:       int,
-        mlp_ratio:         float,
-        dropout:           float,
-        attention_dropout: float              = 0.0,
-        ffn_activation:    str                = "gelu",
-        drop_path_rates:   list[float] | None = None,
-    ):
+    def __init__(self, embedding_dim: int, depth: int, num_heads: int, window_size: int, mlp_ratio: float, dropout: float, attention_dropout: float = 0.0, ffn_activation: str = "gelu", drop_path_rates: list[float] | None = None):
         super().__init__()
         self.blocks = nn.ModuleList()
         for block_index in range(depth):

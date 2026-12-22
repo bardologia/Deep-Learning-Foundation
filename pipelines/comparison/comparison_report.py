@@ -15,16 +15,7 @@ from tools.monitoring.logger                       import Logger
 
 class TrialComparisonReport(ComparisonReportBase):
 
-    def __init__(
-        self,
-        records         : list[TrialRecord],
-        out_dir         : Path,
-        compare_images  : bool,
-        embed_images    : bool,
-        inference_split : str,
-        logger          : Logger,
-        seed_dispersion : dict | None = None,
-    ) -> None:
+    def __init__(self, records: list[TrialRecord], out_dir: Path, compare_images: bool, embed_images: bool, inference_split: str, logger: Logger, seed_dispersion: dict | None = None) -> None:
         self.records         = records
         self.out_dir         = Path(out_dir)
         self.compare_images  = compare_images

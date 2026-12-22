@@ -12,17 +12,7 @@ from tools.runtime.reproducibility import Reproducibility
 class Loader:
 
     @staticmethod
-    def build(
-        train_dataset   : Dataset,
-        val_dataset     : Dataset,
-        test_dataset    : Dataset,
-        batch_size      : int,
-        num_workers     : int,
-        logger          : Logger,
-        seed            : int  = 0,
-        prefetch_factor : int  = 8,
-        section_label   : str  = "[Loaders]",
-    ) -> Tuple[DataLoader, DataLoader, DataLoader]:
+    def build(train_dataset: Dataset, val_dataset: Dataset, test_dataset: Dataset, batch_size: int, num_workers: int, logger: Logger, seed: int = 0, prefetch_factor: int = 8, section_label: str = "[Loaders]") -> Tuple[DataLoader, DataLoader, DataLoader]:
         drop_last = len(train_dataset) > batch_size
 
         logger.section(section_label)

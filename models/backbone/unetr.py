@@ -10,15 +10,7 @@ from ..blocks                    import ConvBlock, FeatureGeometry, LayerFactory
 
 class ProgressiveProjectionHead(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        upsample_steps:  int,
-        activation:      str   = "relu",
-        normalization:   str   = "batch",
-        bias:            bool  = False,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, upsample_steps: int, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
         layers = [
             nn.Conv2d(

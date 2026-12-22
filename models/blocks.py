@@ -155,16 +155,7 @@ class FeatureGeometry:
 
 class ConvNormAct(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        kernel_size:     int = 3,
-        dilation:        int = 1,
-        activation:      str = "relu",
-        normalization:   str = "batch",
-        bias:            bool = False,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, kernel_size: int = 3, dilation: int = 1, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
         padding = dilation * (kernel_size - 1) // 2
         self.layers = nn.Sequential(
@@ -179,16 +170,7 @@ class ConvNormAct(nn.Module):
 
 class ConvBlock(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        dropout:         float = 0.0,
-        activation:      str   = "relu",
-        normalization:   str   = "batch",
-        bias:            bool  = False,
-        kernel_size:     int   = 3,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False, kernel_size: int = 3):
         super().__init__()
         padding = kernel_size // 2
         layers  = [
@@ -221,17 +203,7 @@ class ConvBlock(nn.Module):
 
 class ResidualConvBlock(nn.Module):
 
-    def __init__(
-        self,
-        input_channels:  int,
-        output_channels: int,
-        dropout:         float = 0.0,
-        activation:      str   = "relu",
-        normalization:   str   = "batch",
-        bias:            bool  = False,
-        stride:          int   = 1,
-        first_unit:      bool  = False,
-    ):
+    def __init__(self, input_channels: int, output_channels: int, dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False, stride: int = 1, first_unit: bool = False):
         super().__init__()
         layers = []
         if not first_unit:
@@ -342,15 +314,7 @@ class OutputHeadMixin:
 
 class Encoder(nn.Module):
 
-    def __init__(
-        self,
-        input_channels: int,
-        feature_sizes:  list[int],
-        dropout:        float = 0.0,
-        activation:     str   = "relu",
-        normalization:  str   = "batch",
-        bias:           bool  = False,
-    ):
+    def __init__(self, input_channels: int, feature_sizes: list[int], dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
         self.conv_blocks = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
@@ -380,15 +344,7 @@ class Encoder(nn.Module):
 
 class Decoder(nn.Module):
 
-    def __init__(
-        self,
-        feature_sizes: list[int],
-        dropout:       float = 0.0,
-        activation:    str   = "relu",
-        normalization: str   = "batch",
-        bias:          bool  = False,
-        upsample_mode: str   = "convtranspose",
-    ):
+    def __init__(self, feature_sizes: list[int], dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False, upsample_mode: str = "convtranspose"):
         super().__init__()
         self.upsample_layers = nn.ModuleList()
         self.conv_blocks     = nn.ModuleList()
@@ -431,13 +387,7 @@ class AttentionMath:
 
 class MultiHeadSelfAttention(nn.Module):
 
-    def __init__(
-        self,
-        embedding_dim:     int,
-        num_heads:         int,
-        dropout:           float = 0.0,
-        attention_dropout: float = 0.0,
-    ):
+    def __init__(self, embedding_dim: int, num_heads: int, dropout: float = 0.0, attention_dropout: float = 0.0):
         super().__init__()
         self.num_heads = num_heads
         self.head_dim  = embedding_dim // num_heads
@@ -463,16 +413,7 @@ class MultiHeadSelfAttention(nn.Module):
 
 class TransformerBlock(nn.Module):
 
-    def __init__(
-        self,
-        embedding_dim:     int,
-        num_heads:         int,
-        mlp_ratio:         float = 4.0,
-        dropout:           float = 0.0,
-        attention_dropout: float = 0.0,
-        ffn_activation:    str   = "gelu",
-        drop_path_rate:    float = 0.0,
-    ):
+    def __init__(self, embedding_dim: int, num_heads: int, mlp_ratio: float = 4.0, dropout: float = 0.0, attention_dropout: float = 0.0, ffn_activation: str = "gelu", drop_path_rate: float = 0.0):
         super().__init__()
         self.norm_1    = nn.LayerNorm(embedding_dim)
         self.attention = MultiHeadSelfAttention(
@@ -503,12 +444,7 @@ class TransformerBlock(nn.Module):
 
 class PatchEmbedding(nn.Module):
 
-    def __init__(
-        self,
-        in_channels:   int,
-        embedding_dim: int,
-        patch_size:    int,
-    ):
+    def __init__(self, in_channels: int, embedding_dim: int, patch_size: int):
         super().__init__()
         self.patch_size = patch_size
         self.projection = nn.Conv2d(

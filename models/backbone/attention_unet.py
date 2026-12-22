@@ -9,14 +9,7 @@ from ..blocks                    import ConvBlock, FeatureGeometry, LayerFactory
 
 class AttentionGate(nn.Module):
 
-    def __init__(
-        self,
-        gate_channels:         int,
-        skip_channels:         int,
-        intermediate_channels: int,
-        normalization:         str  = "batch",
-        bias:                  bool = False,
-    ):
+    def __init__(self, gate_channels: int, skip_channels: int, intermediate_channels: int, normalization: str = "batch", bias: bool = False):
         super().__init__()
         self.gate_projection = nn.Sequential(
             nn.Conv2d(
