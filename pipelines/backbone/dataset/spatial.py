@@ -83,7 +83,7 @@ class Patcher:
         self._patch_coords = patch_coords
 
     @classmethod
-    def build(cls, spatial_size : Tuple[int, int], patch_size : Tuple[int, int], stride : Tuple[int, int], use_symmetric_padding : bool = True) -> "Patcher":
+    def build(cls, spatial_size: Tuple[int, int], patch_size: Tuple[int, int], stride: Tuple[int, int], use_symmetric_padding: bool = True) -> "Patcher":
         ph, pw = patch_size
         sv, sh = stride
         H, W   = spatial_size

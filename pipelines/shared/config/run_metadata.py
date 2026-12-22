@@ -66,7 +66,7 @@ class RunDirectoryLeftovers:
 
 class TrainingRunMetadata:
 
-    def __init__(self, trainer_config : BackboneTrainerConfig, model_name : str, base_logdir : Path, run_name : str | None = None, logger : Logger | None = None) -> None:
+    def __init__(self, trainer_config: BackboneTrainerConfig, model_name: str, base_logdir: Path, run_name: str | None = None, logger: Logger | None = None) -> None:
         self.trainer_config = trainer_config
         self.model_name     = model_name
         self.base_logdir    = Path(base_logdir)
