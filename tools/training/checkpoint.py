@@ -45,7 +45,7 @@ class Checkpoint:
             return False
 
     def save(self, trainer, path: str, epoch: int) -> None:
-        checkpoint = trainer.capture_state(epoch)
+        checkpoint                  = trainer.capture_state(epoch)
         checkpoint["best_val_loss"] = self.best_val_loss
         checkpoint["best_epoch"]    = self.best_epoch
 
@@ -270,7 +270,7 @@ class TrainerState:
 
     @staticmethod
     def restore(trainer, path, loader_generator=None) -> int:
-        path = Path(path)
+        path  = Path(path)
         state = torch.load(str(path), map_location="cpu", weights_only=False)
 
         trainer.model.load_state_dict(state["model"])

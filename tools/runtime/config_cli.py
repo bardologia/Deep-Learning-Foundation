@@ -39,7 +39,7 @@ class ConfigCli:
 
     def __init__(self, config, description: str | None = None, profile: MachineProfile | None = None) -> None:
         self.config              = config
-        self.overrides : dict    = {}
+        self.overrides           : dict    = {}
         self.profile             = MachineProfile.current() if profile is None else profile
         self.sources             = self.apply_profile(config, self.profile)
         self.profile_overrides   = {source.path: source.after for source in self.sources}

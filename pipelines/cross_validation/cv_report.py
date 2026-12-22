@@ -7,13 +7,13 @@ from pathlib import Path
 from pipelines.shared.comparison.comparison_report import ComparisonReport
 from pipelines.shared.comparison.trial_collection  import TrialRecord
 from pipelines.cross_validation.folds              import FoldPlanner
-from tools.data.io             import FileIO
-from tools.reporting.reporting import MetricSectionGrouper
-from tools.metrics.scoring     import FiniteScalar, SeedAggregation
-from tools.monitoring.logger   import Logger
-from tools.reporting.markdown  import MarkdownTable, ScalarFormatter
-from tools.runtime.git_state   import RunProvenance
-from tools.runtime.run_tag     import RunTag
+from tools.data.io                                 import FileIO
+from tools.reporting.reporting                     import MetricSectionGrouper
+from tools.metrics.scoring                         import FiniteScalar, SeedAggregation
+from tools.monitoring.logger                       import Logger
+from tools.reporting.markdown                      import MarkdownTable, ScalarFormatter
+from tools.runtime.git_state                       import RunProvenance
+from tools.runtime.run_tag                         import RunTag
 
 
 class CrossValidationReport:
@@ -215,7 +215,7 @@ class CrossValidationReport:
 
         best_losses = [value for value in (FiniteScalar.coerce(record.checkpoint.get("best_val_loss")) for record in self.base_records) if value is not None]
         if best_losses:
-            mean, std = SeedAggregation.mean_std(best_losses)
+            mean, std                = SeedAggregation.mean_std(best_losses)
             payload["best_val_loss"] = {"mean": mean, "std": self._json_std(std, len(best_losses)), "n_used": len(best_losses), "n_total": n_total}
 
             if self.has_seed_sweep:

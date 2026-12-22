@@ -276,9 +276,9 @@ def test_excluded_content_names_the_rule_that_dropped_each_file(runs_dir):
     rules = {str(relative): rule for relative, _size, rule in excluded.dropped}
 
     assert rules == {
-        "best_model.pt"                                   : "suffix .pt",
-        "checkpoints/last.pt"                             : "suffix .pt",
-        "inference/20260101_000000/maps/predictions.npy"  : "path maps",
+        "best_model.pt"                                         : "suffix .pt",
+        "checkpoints/last.pt"                                   : "suffix .pt",
+        "inference/20260101_000000/maps/predictions.npy"        : "path maps",
         "inference/20260101_000000/figures/pointwise/error.gif" : "over 0.0 MB",
     }
     assert len(kept) == len(paths) - len(rules)

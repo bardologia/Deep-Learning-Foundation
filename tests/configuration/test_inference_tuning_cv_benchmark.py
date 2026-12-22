@@ -20,7 +20,7 @@ from configuration.benchmark.general import (
 )
 from configuration.training.general.run        import RunPathsConfig, TrainingQueueConfig
 
-from configuration.dataset                  import AugmentationConfig
+from configuration.dataset               import AugmentationConfig
 from configuration.normalization.general import NormalizationConfig
 
 

@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 
 import pipelines.backbone.training.launcher as backbone_launcher
-from configuration.training                  import BackboneEntryConfig
-from configuration.training.backbone         import PatchTrialsConfig
-from pipelines.backbone.training.experiments import PatchSizeTrialPlanner
+from configuration.training                   import BackboneEntryConfig
+from configuration.training.backbone          import PatchTrialsConfig
+from pipelines.backbone.training.experiments  import PatchSizeTrialPlanner
 from pipelines.backbone.training.patch_report import PatchTrialCollector, PatchTrialsReport
-from tools.monitoring.logger                 import Logger
-from tools.runtime.completion                import CompletionMarker
+from tools.monitoring.logger                  import Logger
+from tools.runtime.completion                 import CompletionMarker
 
 
 OPTIMUM = (24, 16)

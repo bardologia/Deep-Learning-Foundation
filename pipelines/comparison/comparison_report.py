@@ -98,7 +98,7 @@ class TrialComparisonReport(ComparisonReportBase):
             arrow     = {"higher": " ↑", "lower": " ↓", None: ""}[direction]
             headers.append(f"`{key}`{arrow}")
 
-            numeric = [v for v in (FiniteScalar.coerce(r.metrics.get(key)) for r in scored) if v is not None]
+            numeric   = [v for v in (FiniteScalar.coerce(r.metrics.get(key)) for r in scored) if v is not None]
             best[key] = (max(numeric) if direction == "higher" else min(numeric)) if direction is not None and numeric else None
 
         table = MarkdownTable(headers)

@@ -148,8 +148,8 @@ class ModelSurvey:
     def _tile_origins(self) -> tuple[list, int, int, int]:
         run    = self.loaded["run"]
         ph, pw = self.loaded["patch"]
-        n_rows   = run.split_region.row_size
-        n_cols   = run.split_region.col_size
+        n_rows = run.split_region.row_size
+        n_cols = run.split_region.col_size
 
         if n_rows < ph or n_cols < pw:
             raise ValueError(f"the {n_rows}x{n_cols} region is smaller than the {ph}x{pw} model window; nothing to survey")
@@ -440,7 +440,7 @@ class ModelSurvey:
         }
 
     def _survey(self) -> None:
-        started                                         = time.monotonic()
+        started                                          = time.monotonic()
         tiles, total_tiles, coverage_rows, coverage_cols = self._tile_origins()
 
         n_channels = int(self.loaded["run"].in_channels)

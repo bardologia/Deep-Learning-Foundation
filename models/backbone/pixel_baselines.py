@@ -43,7 +43,7 @@ class LocalCNN(nn.Module, OutputHeadMixin):
         super().__init__()
         self.config = config if config is not None else LocalCNNConfig()
 
-        kernels = self.config.block_kernels if self.config.block_kernels is not None else [3] * len(self.config.features)
+        kernels  = self.config.block_kernels if self.config.block_kernels is not None else [3] * len(self.config.features)
         blocks   = []
         channels = self.config.in_channels
         for feature_size, kernel_size in zip(self.config.features, kernels):

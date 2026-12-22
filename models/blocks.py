@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 
@@ -316,9 +316,9 @@ class Encoder(nn.Module):
 
     def __init__(self, input_channels: int, feature_sizes: list[int], dropout: float = 0.0, activation: str = "relu", normalization: str = "batch", bias: bool = False):
         super().__init__()
-        self.conv_blocks = nn.ModuleList()
+        self.conv_blocks       = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = input_channels
+        channels               = input_channels
         for feature_size in feature_sizes:
             self.conv_blocks.append(
                 ConvBlock(

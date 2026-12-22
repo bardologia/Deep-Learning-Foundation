@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 from configuration.architectures import DeepLabV3PlusConfig
@@ -61,7 +61,7 @@ class DeepLabV3Plus(nn.Module, OutputHeadMixin):
 
         self.encoder_stages    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = feature_sizes[0]
+        channels               = feature_sizes[0]
         for index, feature_size in enumerate(feature_sizes):
             self.encoder_stages.append(
                 ResidualConvBlock(

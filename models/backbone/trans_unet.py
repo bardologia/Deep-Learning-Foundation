@@ -21,7 +21,7 @@ class TransUNet(nn.Module, OutputHeadMixin):
 
         self.encoder_blocks    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = config.in_channels
+        channels               = config.in_channels
         for feature_size in cnn_features:
             self.encoder_blocks.append(
                 ConvBlock(
@@ -66,8 +66,8 @@ class TransUNet(nn.Module, OutputHeadMixin):
         ])
         self.transformer_norm = nn.LayerNorm(bottleneck_channels)
 
-        cnn_downsample  = 2 ** len(cnn_features)
-        bottleneck_size = config.image_size // cnn_downsample
+        cnn_downsample          = 2 ** len(cnn_features)
+        bottleneck_size         = config.image_size // cnn_downsample
         self.expected_grid_size = bottleneck_size // config.patch_size
         num_patches             = self.expected_grid_size ** 2
         self.positional_embedding = nn.Parameter(

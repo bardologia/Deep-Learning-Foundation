@@ -18,7 +18,7 @@ class FieldRule:
     field   : str
     kind    : str
     value   : object
-    owner   : str | None = None
+    owner   : str | None          = None
     expects : type | tuple | None = None
 
 

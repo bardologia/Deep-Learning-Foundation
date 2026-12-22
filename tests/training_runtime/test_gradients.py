@@ -252,7 +252,7 @@ def test_adaptive_clip_logs_threshold(logger, tracker):
     clip   = GradientClipper(config, logger, tracker)
 
     clip.history = [1.0, 1.0]
-    model = _model_with_grads([3.0, 4.0])
+    model        = _model_with_grads([3.0, 4.0])
     clip.maybe_clip(model, global_step=0)
 
     tags = {tag for tag, _, _ in tracker.scalars}

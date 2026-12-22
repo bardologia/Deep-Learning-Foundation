@@ -41,8 +41,8 @@ def _seed_run(group: Path, seed_name: str, metrics: dict, stamp: str = "stamp") 
 
 def _report(group: Path, runs: list[Path], stamp: str = "stamp") -> SeedComparisonReport:
     return SeedComparisonReport(
-        group_dir          = group,
-        run_dirs           = runs,
+        group_dir        = group,
+        run_dirs         = runs,
         inference_dirs   = [run / "inference" / stamp for run in runs],
         output_subdir    = stamp,
         metrics_filename = "metrics.json",
@@ -127,7 +127,7 @@ def test_report_records_confidence_intervals_and_counts(tmp_path):
 
     _report(group, runs).run()
 
-    payload  = json.loads((group / "inference" / "stamp" / "metrics.json").read_text(encoding="utf-8"))
+    payload   = json.loads((group / "inference" / "stamp" / "metrics.json").read_text(encoding="utf-8"))
     low, high = payload["ci95"]["rmse_mean"]
 
     assert payload["n"]["rmse_mean"] == 2

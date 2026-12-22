@@ -44,7 +44,7 @@ class ConvNeXtUNet(nn.Module, OutputHeadMixin):
 
         self.encoder_stages    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = feature_sizes[0]
+        channels               = feature_sizes[0]
         for stage_index, feature_size in enumerate(feature_sizes):
             self.encoder_stages.append(ConvNeXtStage(channels, feature_size, config.blocks_per_stage, config.ffn_ratio, schedule.stage(stage_index), config.ffn_activation, config.layer_scale_init))
             self.downsample_layers.append(nn.Sequential(

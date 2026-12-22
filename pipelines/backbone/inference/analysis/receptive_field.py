@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import torch
 
 from matplotlib.patches import Ellipse
@@ -101,7 +101,7 @@ class ErfComputation:
         return float(s0 + (q - m0) / (m1 - m0) * (s1 - s0))
 
     def mass_within_2sigma(self, grad: np.ndarray, sigma_row: float, sigma_col: float) -> float:
-        center  = self.window // 2
+        center   = self.window // 2
         half_row = min(int(round(2.0 * sigma_row)), center)
         half_col = min(int(round(2.0 * sigma_col)), center)
 
@@ -129,8 +129,8 @@ class ReceptiveFieldPlots(PlotBase):
 
         levels = {}
         for q in quantiles:
-            value = flat[min(int(np.searchsorted(cumulative, q)), flat.size - 1)]
-            level = float(np.log10(value / grad.max() + 1e-12))
+            value         = flat[min(int(np.searchsorted(cumulative, q)), flat.size - 1)]
+            level         = float(np.log10(value / grad.max() + 1e-12))
             levels[level] = f"{q * 100.0:.0f}%"
 
         return levels

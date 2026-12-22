@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from tools.runtime.git_state import GitState, RunProvenance
-from unittest.mock import Mock
+from unittest.mock           import Mock
 
 
 def _git(repo, *args):

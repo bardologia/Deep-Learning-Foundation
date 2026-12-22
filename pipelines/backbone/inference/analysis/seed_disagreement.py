@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 
 from tools.data.io            import FileIO
 from tools.metrics.scoring    import RankCorrelation

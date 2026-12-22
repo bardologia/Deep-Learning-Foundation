@@ -133,7 +133,7 @@ def test_survey_tile_cap_strides_evenly_and_reports_totals():
 
 
 def test_survey_cancel_stops_the_run():
-    survey = _survey()
+    survey             = _survey()
     survey.cancel_flag = True
     survey._survey()
 

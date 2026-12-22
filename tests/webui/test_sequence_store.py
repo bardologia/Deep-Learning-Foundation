@@ -324,7 +324,7 @@ def test_order_returns_a_topological_ordering(store):
 
 
 def test_list_adopts_files_named_differently_from_their_id(store):
-    entry = store.create("dropped")["entry"]
+    entry  = store.create("dropped")["entry"]
     source = store.directory / f"{entry['sequence_id']}.json"
     moved  = store.directory / "full_experiment_plan.json"
     source.rename(moved)

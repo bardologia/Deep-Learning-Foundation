@@ -21,7 +21,7 @@ N_FOLDS = 5
 
 METRIC_VALUES = {
     "rmse_mean" : [1.0, 2.0, 3.0, 4.0, 5.0],
-    "r2_mean" : [0.5, 0.6, 0.7, 0.8, 0.9],
+    "r2_mean"   : [0.5, 0.6, 0.7, 0.8, 0.9],
 }
 
 
@@ -255,7 +255,7 @@ def test_no_seed_dispersion_keeps_summary_unchanged(tmp_path):
 
 
 def test_partial_fold_metrics_counted_in_n_used(tmp_path):
-    metrics                     = split_metrics()
+    metrics                 = split_metrics()
     metrics[3]["rmse_mean"] = float("nan")
 
     base = make_records(metrics)
@@ -297,8 +297,8 @@ def test_seed_coverage_reaches_the_fold_headers_and_the_summary_json(tmp_path):
 
 
 def test_training_table_carries_the_fold_status_and_seed_count(tmp_path):
-    metrics = split_metrics()
-    base    = make_records(metrics)
+    metrics                 = split_metrics()
+    base                    = make_records(metrics)
     base[2].training_result = {"duration_s": 180.0, "status": "PARTIAL"}
 
     swept  = CrossValidationReport(base_records=base, records_by_split={"test": make_records(metrics)}, planner=make_planner(), out_dir=tmp_path / "reports", model_name="resunet", embed_images=False, logger=make_file_logger(tmp_path, "cv_report_test"), seed_dispersion=_seed_dispersion(0.05, 0.5))

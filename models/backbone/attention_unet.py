@@ -74,7 +74,7 @@ class AttentionUNet(nn.Module, OutputHeadMixin):
 
         self.encoder_blocks    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = config.in_channels
+        channels               = config.in_channels
         for feature_size in feature_sizes:
             self.encoder_blocks.append(
                 ConvBlock(
@@ -141,8 +141,8 @@ class AttentionUNet(nn.Module, OutputHeadMixin):
         LayerFactory.initialize_weights(module=self, mode=config.init_mode)
 
     def encode_decode(self, x: torch.Tensor) -> torch.Tensor:
-        original_input = x
-        skip_connections: list[torch.Tensor] = []
+        original_input   = x
+        skip_connections : list[torch.Tensor] = []
         for encoder_block, downsample in zip(self.encoder_blocks, self.downsample_layers):
             x = encoder_block(x)
             skip_connections.append(x)

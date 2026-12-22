@@ -9,7 +9,7 @@ import torch
 from configuration.diagnostics                  import WeightXrayConfig, WeightXrayEntryConfig
 from models                                     import BACKBONE_CONFIG_REGISTRY, get_backbone
 from pipelines.shared.config.config_persistence import BackboneModelConfigIO
-from tools.diagnostics.weight_xray               import ModuleTypeResolver, StateDictResolver, WeightXray, WeightXrayBatch
+from tools.diagnostics.weight_xray              import ModuleTypeResolver, StateDictResolver, WeightXray, WeightXrayBatch
 
 from tests.conftest import RecordingLogger
 

@@ -76,12 +76,12 @@ class NAFNet(nn.Module, OutputHeadMixin):
         super().__init__()
         self.config = config if config is not None else NAFNetConfig()
 
-        width = self.config.width
+        width      = self.config.width
         self.intro = nn.Conv2d(self.config.in_channels, width, kernel_size=3, padding=1)
 
         self.encoder_stages    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = width
+        channels               = width
         for n_blocks in self.config.enc_blocks:
             self.encoder_stages.append(self._stage(channels, n_blocks))
             self.downsample_layers.append(nn.Conv2d(channels, channels * 2, kernel_size=2, stride=2))

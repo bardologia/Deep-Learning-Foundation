@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from configuration.cross_validation import CrossValidationConfig
 from job_describer                  import JobDescriber
-from tools.runtime.config_cli        import ConfigCli
+from tools.runtime.config_cli       import ConfigCli
 
 
 GENERATE_DATASET_LEAVES = [

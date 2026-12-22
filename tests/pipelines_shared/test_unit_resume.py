@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib     import Path
 
 
 from pipelines.shared.config.resolved_entry_config import ResolvedEntryConfigWriter
-from pipelines.backbone.training.launcher           import SingleTrainRunner
+from pipelines.backbone.training.launcher          import SingleTrainRunner
 from pipelines.shared.training.unit_resume         import UnitResume
 from tools.data.io                                 import FileIO
 from tools.runtime.completion                      import CompletionMarker

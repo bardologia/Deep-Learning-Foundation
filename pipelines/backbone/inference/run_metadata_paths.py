@@ -17,7 +17,7 @@ class InferenceMetadata:
         self.config = config
         paths       = config.paths
 
-        base = InferenceLayout.base(config.run_directory) if target is None else InferenceLayout.target_base(config.run_directory, target.name)
+        base              = InferenceLayout.base(config.run_directory) if target is None else InferenceLayout.target_base(config.run_directory, target.name)
         self.output_dir   = base / config.output_subdir if config.output_subdir else base / RunTag.now()
         self.figures_dir  = self.output_dir / paths.figures_subdir
         self.logs_dir     = self.output_dir / paths.logs_subdir

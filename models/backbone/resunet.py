@@ -20,7 +20,7 @@ class ResUNetBackbone(nn.Module, OutputHeadMixin):
 
         self.encoder_blocks    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = config.in_channels
+        channels               = config.in_channels
         for index, feature_size in enumerate(feature_sizes):
             stride     = 1 if downsample == "maxpool" or index == 0 else 2
             first_unit = index == 0

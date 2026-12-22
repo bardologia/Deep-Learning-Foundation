@@ -60,7 +60,7 @@ class ActivationXrayRun(AnalysisRun):
         by_severity = sorted(flagged, key=lambda report: -SEVERITY_RANK[report.severity])
 
         for report in by_severity[: self.config.max_layer_histograms]:
-            safe_name = report.name.replace(".", "_")
+            safe_name                    = report.name.replace(".", "_")
             figures[f"hist_{safe_name}"] = plots.layer_histogram(report.stats, LayerActivationStats.HIST_EDGES, self.output_dir / "plots" / "histograms" / f"{safe_name}.png")
 
         return figures

@@ -106,7 +106,7 @@ def test_apply_dashed_alias_maps_to_underscore_path():
 
 def test_apply_bool_true_variants():
     for token in ("true", "1", "yes", "on"):
-        cfg = _config()
+        cfg                = _config()
         cfg.nested.enabled = False
         ConfigCli(cfg).apply(["--nested.enabled", token])
         assert cfg.nested.enabled is True
@@ -266,7 +266,7 @@ def test_to_mapping_serializes_path_and_tuple():
 
 
 def test_save_and_load_resolved_round_trip(tmp_path):
-    cfg = _config()
+    cfg           = _config()
     cfg.nested.lr = 0.333
     cfg.seed      = 17
 
@@ -281,7 +281,7 @@ def test_save_and_load_resolved_round_trip(tmp_path):
 
 
 def test_load_resolved_restores_path_and_tuple_types(tmp_path):
-    cfg = _config()
+    cfg                    = _config()
     cfg.paths.log_base_dir = Path("/abc")
     cfg.betas              = (0.5, 0.6)
 
@@ -297,8 +297,8 @@ def test_load_resolved_restores_path_and_tuple_types(tmp_path):
 
 
 def test_load_resolved_refuses_an_unknown_key(tmp_path):
-    out     = ConfigCli.save_resolved(_config(), tmp_path / "r.json")
-    mapping = json.loads(out.read_text())
+    out                      = ConfigCli.save_resolved(_config(), tmp_path / "r.json")
+    mapping                  = json.loads(out.read_text())
     mapping["removed_field"] = 1
     out.write_text(json.dumps(mapping))
 

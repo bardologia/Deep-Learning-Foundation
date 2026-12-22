@@ -90,8 +90,8 @@ def test_training_trainer_config_epochs_propagate(factory, tmp_path):
 
 @pytest.mark.dataset
 def test_training_trainer_config_warmup_propagates(factory, tmp_path):
-    training                = factory.config.training
-    training.warmup_enabled = False
+    training                 = factory.config.training
+    training.warmup_enabled  = False
     training.warmup_fraction = 0.42
 
     trainer_config = factory.training_trainer_config(tmp_path / "logdir")
@@ -120,7 +120,7 @@ def test_training_trainer_config_snapshot_cadence_propagates(factory, tmp_path):
 
 @pytest.mark.dataset
 def test_training_trainer_config_lr_scale_with_batch(factory, tmp_path):
-    training = factory.config.training
+    training                     = factory.config.training
     training.scale_lr_with_batch = True
 
     trainer_config = factory.training_trainer_config(tmp_path / "logdir")

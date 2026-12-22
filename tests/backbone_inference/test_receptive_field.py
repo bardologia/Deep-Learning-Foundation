@@ -115,7 +115,7 @@ def test_normal_gradient_matches_the_normal_mass_reference():
     grad   = np.exp(-(rr ** 2 + cc ** 2) / (2.0 * 2.0 ** 2))
 
     sigma_row, sigma_col = erf.sigma(grad)
-    within             = erf.mass_within_2sigma(grad, sigma_row, sigma_col)
+    within               = erf.mass_within_2sigma(grad, sigma_row, sigma_col)
 
     assert within == pytest.approx(0.911, abs=0.05)
 

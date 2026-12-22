@@ -40,8 +40,8 @@ def test_ridge_probe_leaves_constant_folds_out():
     X   = rng.normal(size=(40, 3))
     y   = np.zeros(40)
 
-    probe = RidgeProbe(n_folds=4, seed=0)
-    folds = probe._folds(40)
+    probe       = RidgeProbe(n_folds=4, seed=0)
+    folds       = probe._folds(40)
     y[folds[0]] = X[folds[0], 0]
 
     score = probe.score(X, y)
@@ -128,7 +128,7 @@ def test_probe_core_scores_every_target_channel():
 
 
 def test_probe_core_samples_only_weighted_pixels():
-    batches = [(images, targets, np.zeros_like(weights)) for images, targets, weights in _batches(1)]
+    batches                     = [(images, targets, np.zeros_like(weights)) for images, targets, weights in _batches(1)]
     batches[0][2][:, :, :2, :2] = 1.0
 
     sampler = FeatureSampler(1000)

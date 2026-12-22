@@ -15,7 +15,7 @@ from tools.monitoring.logger       import Logger, LiveMonitor, get_console
 from tools.runtime.config_cli      import ConfigCli
 from tools.runtime.detacher        import Detacher
 from tools.runtime.machine_profile import MachineProfile
-from unittest.mock import Mock
+from unittest.mock                 import Mock
 
 
 @dataclass

@@ -1,24 +1,24 @@
 
 from configuration.architectures import AttentionUNetConfig, ConvNeXtUNetConfig, DeepLabV3PlusConfig, DenseUNetConfig, FPNNetConfig, HRNetLiteConfig, LinkNetConfig, LocalCNNConfig, MultiResUNetConfig, NAFNetConfig, PixelMLPNetConfig, ResUNetConfig, SegFormerLiteConfig, SwinUNetConfig, TransUNetConfig, U2NetLiteConfig, UNETRConfig, UNetConfig, UNetPlusPlusConfig, UNetSkipConfig
-from ..registry       import RegistryFactory
-from .unet            import UNet
-from .resunet         import ResUNet, UNetSkip
-from .attention_unet  import AttentionUNet
-from .unet_plus_plus  import UNetPlusPlus
-from .link_net        import LinkNet
-from .swin_unet       import SwinUNet
-from .trans_unet      import TransUNet
-from .unetr           import UNETR
-from .deeplab_v3_plus import DeepLabV3Plus
-from .segformer_lite  import SegFormerLite
-from .convnext_unet   import ConvNeXtUNet
-from .dense_unet      import DenseUNet
-from .hrnet_lite      import HRNetLite
-from .multires_unet   import MultiResUNet
-from .fpn_net         import FPNNet
-from .u2net_lite      import U2NetLite
-from .pixel_baselines import LocalCNN, PixelMLPNet
-from .nafnet          import NAFNet
+from ..registry                  import RegistryFactory
+from .unet                       import UNet
+from .resunet                    import ResUNet, UNetSkip
+from .attention_unet             import AttentionUNet
+from .unet_plus_plus             import UNetPlusPlus
+from .link_net                   import LinkNet
+from .swin_unet                  import SwinUNet
+from .trans_unet                 import TransUNet
+from .unetr                      import UNETR
+from .deeplab_v3_plus            import DeepLabV3Plus
+from .segformer_lite             import SegFormerLite
+from .convnext_unet              import ConvNeXtUNet
+from .dense_unet                 import DenseUNet
+from .hrnet_lite                 import HRNetLite
+from .multires_unet              import MultiResUNet
+from .fpn_net                    import FPNNet
+from .u2net_lite                 import U2NetLite
+from .pixel_baselines            import LocalCNN, PixelMLPNet
+from .nafnet                     import NAFNet
 
 BACKBONE_MODEL_REGISTRY: dict[str, type] = {
     "unet"           : UNet,

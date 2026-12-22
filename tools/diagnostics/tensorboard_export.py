@@ -36,10 +36,10 @@ class TensorboardScalarReader:
 
     def read(self) -> Dict[str, ScalarSeries]:
         tensorboard_dir = self.config.tensorboard_directory
-        accumulator = EventAccumulator(str(tensorboard_dir), size_guidance={"scalars": 0})
+        accumulator     = EventAccumulator(str(tensorboard_dir), size_guidance={"scalars": 0})
         accumulator.Reload()
 
-        tags = accumulator.Tags()["scalars"]
+        tags   = accumulator.Tags()["scalars"]
         series = {}
         for tag in tags:
             events      = accumulator.Scalars(tag)

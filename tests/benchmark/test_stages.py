@@ -64,8 +64,8 @@ def test_comparison_stage_run_invokes_collector_and_report(config, logger_stub, 
         def __init__(self, run_dir, logger, inference_split):
             collected["run_dir"]         = run_dir
             collected["inference_split"] = inference_split
-            self.runs            = [TrialRecord(name="unet", run_dir=run_dir / "training" / "unet")]
-            self.seed_dispersion = {"unet": {"n_seeds": 2}}
+            self.runs                    = [TrialRecord(name="unet", run_dir=run_dir / "training" / "unet")]
+            self.seed_dispersion         = {"unet": {"n_seeds": 2}}
         def collect(self):
             return list(self.runs)
 
@@ -89,7 +89,7 @@ def test_comparison_stage_run_invokes_collector_and_report(config, logger_stub, 
 @pytest.mark.dataset
 def test_training_seed_sweep_job_uses_base_model_and_seed(data_config, logger_stub):
     data_config.seeds = [7]
-    stage = TrainingStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
+    stage             = TrainingStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
 
     unit = "unet-mse-hv"
     assert stage.items == [f"{unit}/seed7"]
@@ -104,7 +104,7 @@ def test_training_seed_sweep_job_uses_base_model_and_seed(data_config, logger_st
 @pytest.mark.dataset
 def test_inference_seed_sweep_matches_training_run_names(data_config, logger_stub):
     data_config.seeds = [3, 4]
-    stage = InferenceStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
+    stage             = InferenceStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
 
     unit = "unet-mse-hv"
     assert stage.items == [f"{unit}/seed3", f"{unit}/seed4"]
@@ -145,7 +145,7 @@ def test_training_stage_reuses_a_unit_found_through_its_manifest(data_config, lo
 @pytest.mark.dataset
 def test_training_stage_hands_a_fresh_unit_its_own_name(data_config, logger_stub):
     data_config.seeds = [7]
-    stage = TrainingStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
+    stage             = TrainingStage(config=data_config, entry_script=ENTRY, run_tag="t", models=["unet"], logger=logger_stub)
 
     job = stage._job("unet-mse-hv/seed7")
 

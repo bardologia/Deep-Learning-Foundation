@@ -126,9 +126,9 @@ def test_tuning_resume_locates_the_recording_beside_the_study_database(tmp_path)
     from configuration.tuning                       import TuningEntryConfig
     from pipelines.shared.orchestration.resumed_run import TuningResumedRun
 
-    recorded = TuningEntryConfig()
+    recorded                 = TuningEntryConfig()
     recorded.tuning.n_trials = 12
-    run_dir = tmp_path / "tuning" / "study_a"
+    run_dir                  = tmp_path / "tuning" / "study_a"
     ConfigCli.save_resolved(recorded, run_dir / "resolved_config.json")
     (run_dir / "optuna.db").write_bytes(b"")
 

@@ -169,7 +169,7 @@ def test_vitals_without_loaded_model_fails():
 
 
 def _conv_probe() -> ModelProbe:
-    probe = _probe(TinyConvModel())
+    probe                     = _probe(TinyConvModel())
     probe.loaded["layers"]    = ["conv", "act", "head"]
     probe.loaded["types"]     = {"conv": "Conv2d", "act": "ReLU", "head": "Conv2d"}
     return probe

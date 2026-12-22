@@ -81,9 +81,9 @@ class BackboneModelLibrary:
         for family in families:
             for model in family["models"]:
                 activation, normalization = defaults[model["key"]]
-                model["activation"]    = activation
-                model["normalization"] = normalization
-                model["arch"]          = self._arch_fields(model["key"])
+                model["activation"]       = activation
+                model["normalization"]    = normalization
+                model["arch"]             = self._arch_fields(model["key"])
 
         return families
 

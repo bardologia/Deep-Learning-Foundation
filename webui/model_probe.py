@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 
 from catalog_roots                  import CatalogRoots, RunScanner
 from configuration.reference_layout import ReferenceLayout

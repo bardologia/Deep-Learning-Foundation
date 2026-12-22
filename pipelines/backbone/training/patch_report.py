@@ -8,7 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 
 from pipelines.backbone.training.experiments import PatchSizeTrialPlanner
 from pipelines.shared.training.seed_sweep    import SeedSet
@@ -218,7 +218,7 @@ class PatchTrialPlots(PlotBase):
 
     def grid_figure(self, title: str, records: list[PatchTrialRecord]) -> Path:
         rows = self._axis_values(records, 0)
-        cols     = self._axis_values(records, 1)
+        cols = self._axis_values(records, 1)
 
         if len(rows) > 1 and len(cols) > 1:
             return self.heatmap(title, records, rows, cols)
@@ -255,8 +255,8 @@ class PatchTrialsReport:
 
         return {
             "patch_step"      : self.planner.trials.step,
-            "row_sizes"   : row_sizes,
-            "col_sizes"     : col_sizes,
+            "row_sizes"       : row_sizes,
+            "col_sizes"       : col_sizes,
             "dataset"         : Path(self.config.paths.dataset_path).name,
             "dataset_path"    : str(self.config.paths.dataset_path),
             "best_patch_size" : list(best.patch_size) if best else None,
@@ -328,7 +328,7 @@ class PatchTrialsReport:
         return table
 
     def _write_markdown(self, records: list[PatchTrialRecord], figure_path: Path) -> Path:
-        row_sizes, col_sizes = self.planner.patch_sizes()
+        row_sizes, col_sizes       = self.planner.patch_sizes()
         best                       = self._best(records)
         doc                        = MarkdownDoc("Patch-size sweep")
 
@@ -338,7 +338,7 @@ class PatchTrialsReport:
             "Dataset"        : Path(self.config.paths.dataset_path).name,
             "Dataset path"   : str(self.config.paths.dataset_path),
             "Patch step"     : self.planner.trials.step,
-            "Row sizes"  : row_sizes,
+            "Row sizes"      : row_sizes,
             "Col sizes"      : col_sizes,
             "Seeds"          : self.seeds,
             "Ranking metric" : "seed-mean test avg_loss at the restored best-validation checkpoint",

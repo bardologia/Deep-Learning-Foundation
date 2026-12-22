@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from configuration.dataset       import AugmentationConfig, DatasetConfig, PatchConfig
-from configuration.normalization import ChannelStats, NormalizationConfig, NormMethod
+from configuration.dataset        import AugmentationConfig, DatasetConfig, PatchConfig
+from configuration.normalization  import ChannelStats, NormalizationConfig, NormMethod
 from tests.configuration._helpers import make_split_regions
 
 

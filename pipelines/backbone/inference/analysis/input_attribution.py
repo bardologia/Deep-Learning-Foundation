@@ -4,7 +4,7 @@ import functools
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import torch
 
 from pipelines.backbone.inference.analysis.run_batch import AnalysisOutcome, AnalysisRun, RunBatch

@@ -11,8 +11,8 @@ from torch.utils.data import DataLoader, TensorDataset
 from configuration.training              import OptimizerConfig
 from pipelines.backbone.training.loss    import Loss
 from pipelines.backbone.training.trainer import Trainer
-from tools.training.aggregation           import WeightedMean
-from tools.training.checkpoint            import WeightSwa
+from tools.training.aggregation          import WeightedMean
+from tools.training.checkpoint           import WeightSwa
 
 from tests.backbone_training._helpers import TARGET_CHANNELS, batch_tensors, tiny_model, tiny_trainer_config
 from tests.conftest                   import RecordingWriter
@@ -476,8 +476,8 @@ def test_update_optimizer_sets_lrs_and_logs():
 
 
 def test_capture_state_contains_the_epoch_and_the_model():
-    model = torch.nn.Linear(3, 1)
-    shim  = TrainerShim()
+    model      = torch.nn.Linear(3, 1)
+    shim       = TrainerShim()
     shim.model = model
 
     state = Trainer.capture_state(shim, epoch=7)

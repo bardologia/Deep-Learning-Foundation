@@ -354,7 +354,7 @@ class ExperimentSelector(RunSelector):
         self.experiments = {}
 
     def _discover(self) -> list[Path]:
-        found = self.scanner.scan()
+        found            = self.scanner.scan()
         self.experiments = {experiment.root: experiment for experiment in found}
 
         return list(self.experiments)

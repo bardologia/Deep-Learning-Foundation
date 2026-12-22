@@ -155,7 +155,7 @@ class GpuProgressFile:
         self.durations     : list[float] = []
         self.done          = 0
         self.failed        = 0
-        self.failed_units  : list[str] = []
+        self.failed_units  : list[str]   = []
         self.preempted     = 0
         self.last_write    = float("-inf")
         self.written_units = None
@@ -177,7 +177,7 @@ class GpuProgressFile:
             return []
 
         payload = FileIO.load_json(self.path)
-        prior = [dict(unit) for unit in payload["units"] if unit["log"] not in current]
+        prior   = [dict(unit) for unit in payload["units"] if unit["log"] not in current]
         for unit in prior:
             if unit["status"] not in self.TERMINAL:
                 unit["status"] = "stale"
@@ -309,9 +309,9 @@ class GpuQueue:
         self.pool                 = GpuPoolFile(pool_file, logger) if pool_file is not None else None
         self.resume_hint          = resume_hint
         self.progress             : GpuProgressFile | None = None
-        self.running              : list[dict] = []
-        self.retiring             : set[int] = set()
-        self.results              : list[GpuJobResult] = []
+        self.running              : list[dict]             = []
+        self.retiring             : set[int]               = set()
+        self.results              : list[GpuJobResult]     = []
 
     def _install_signal_handlers(self) -> dict:
         previous = {

@@ -288,7 +288,7 @@ def test_bundle_writes_the_missing_trial_comparison_first(entry_config, tmp_path
 
 def test_bundle_regenerates_what_exists_when_asked(entry_config, workspace):
     entry_config.regenerate_reports = True
-    experiment_dir = workspace / "exp_alpha"
+    experiment_dir                  = workspace / "exp_alpha"
 
     _bundle(entry_config, Experiment(experiment_dir, experiment_dir)).stage()
 
@@ -468,7 +468,7 @@ def test_benchmark_bundle_regenerates_its_comparison_on_the_recorded_split(entry
 def test_mailer_dry_run_needs_no_password_and_sends_nothing(entry_config, monkeypatch, fake_smtp, tmp_path):
     monkeypatch.delenv(entry_config.password_env, raising=False)
     entry_config.dry_run = True
-    attachment = tmp_path / "a.md"
+    attachment           = tmp_path / "a.md"
     attachment.write_text("x", encoding="utf-8")
 
     ReportMailer(entry_config, RecordingLogger()).send("subject", "body", [attachment])
@@ -479,7 +479,7 @@ def test_mailer_dry_run_needs_no_password_and_sends_nothing(entry_config, monkey
 def test_mailer_bounds_the_submission_by_the_timeout_and_logs_its_size_and_duration(entry_config, monkeypatch, fake_smtp, tmp_path):
     monkeypatch.setenv(entry_config.password_env, "app-password")
     entry_config.smtp_timeout_s = 42.0
-    attachment = tmp_path / "a.md"
+    attachment                  = tmp_path / "a.md"
     attachment.write_text("x", encoding="utf-8")
     logger     = RecordingLogger()
 

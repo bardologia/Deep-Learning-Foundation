@@ -8,9 +8,9 @@ from typing      import Optional
 
 import torch
 
-from configuration.diagnostics                  import WeightXrayConfig, WeightXrayEntryConfig
-from models                                     import get_backbone
-from pipelines.shared.config.config_persistence import BackboneModelConfigIO
+from configuration.diagnostics                   import WeightXrayConfig, WeightXrayEntryConfig
+from models                                      import get_backbone
+from pipelines.shared.config.config_persistence  import BackboneModelConfigIO
 from tools.diagnostics.weight_xray_plots         import WeightXrayPlots
 from tools.diagnostics.weight_xray_report        import WeightXrayReport
 from tools.runtime.config_cli                    import ConfigCli

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import json
 import logging
-from pathlib import Path
-from types   import SimpleNamespace
+from pathlib       import Path
+from types         import SimpleNamespace
 from unittest.mock import Mock
 
 import optuna
@@ -59,7 +59,7 @@ def _make_config(tmp_path: Path, n_trials: int = 10):
     paths = SimpleNamespace(log_base_dir=tmp_path)
 
     return SimpleNamespace(
-        paths         = paths,
+        paths       = paths,
         tuning      = tuning,
         stage       = "full",
         gpus        = [0, 1, 2],
@@ -70,8 +70,8 @@ def _make_config(tmp_path: Path, n_trials: int = 10):
 
 
 def _orchestrator(tmp_path: Path, n_trials: int = 10) -> TuningScheduler:
-    cfg  = _make_config(tmp_path, n_trials=n_trials)
-    orch = TuningScheduler("testtag", cfg, entry_script=tmp_path / "entry.py")
+    cfg         = _make_config(tmp_path, n_trials=n_trials)
+    orch        = TuningScheduler("testtag", cfg, entry_script=tmp_path / "entry.py")
     orch.logger = StubLogger()
     return orch
 
@@ -217,7 +217,7 @@ def test_compare_stage_leaves_running_trials_to_the_report(tmp_path):
     orch  = _orchestrator(tmp_path)
     orch.run_dir.mkdir(parents=True, exist_ok=True)
     orch.config.stage = "compare"
-    study = orch._load_or_create_study("unet")
+    study             = orch._load_or_create_study("unet")
     study.ask()
 
     orch._prepare_model("unet")
@@ -695,7 +695,7 @@ def test_prepare_stage_opens_the_study_without_dispatching_or_reporting(tmp_path
 
 
 def test_a_skip_entry_that_matches_no_model_is_refused(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch                    = _orchestrator(tmp_path)
     orch.config.skip_models = ["resnet", "unet"]
 
     with pytest.raises(SystemExit, match=r"skip_models entries match no model: \['resnet'\]"):
@@ -706,7 +706,7 @@ def test_a_skip_entry_that_matches_no_model_is_refused(tmp_path):
 
 
 def test_configuration_table_names_the_selected_and_skipped_models(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch                    = _orchestrator(tmp_path)
     orch.config.skip_models = ["unet"]
 
     rows = orch._configuration(["resunet", "unet"], resume=True)
@@ -748,7 +748,7 @@ def test_prepare_model_says_whether_the_study_was_created_or_loaded(tmp_path):
 
 
 def test_done_table_reports_prepared_studies_in_the_prepare_stage(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch              = _orchestrator(tmp_path)
     orch.config.stage = "prepare"
     orch.prepared     = {"created": ["unet"], "loaded": ["resunet"]}
 
@@ -758,7 +758,7 @@ def test_done_table_reports_prepared_studies_in_the_prepare_stage(tmp_path):
 
 
 def test_done_table_names_the_reported_models_and_the_results_file_once_one_was_written(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch              = _orchestrator(tmp_path)
     orch.config.stage = "compare"
 
     orch._log_done()
@@ -774,7 +774,7 @@ def _stored_record(model: str, status: str = "DONE") -> dict:
 
 
 def test_a_launch_over_one_model_keeps_the_other_models_records(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch              = _orchestrator(tmp_path)
     orch.config.stage = "compare"
     orch.run_dir.mkdir(parents=True, exist_ok=True)
     orch.summary_path.write_text(json.dumps([_stored_record("resunet"), _stored_record("unet", "PARTIAL")]))
@@ -791,7 +791,7 @@ def test_a_launch_over_one_model_keeps_the_other_models_records(tmp_path):
 
 
 def test_records_in_an_older_layout_are_refused(tmp_path):
-    orch = _orchestrator(tmp_path)
+    orch              = _orchestrator(tmp_path)
     orch.config.stage = "compare"
     orch.run_dir.mkdir(parents=True, exist_ok=True)
     orch.summary_path.write_text(json.dumps([{"model": "unet", "status": "DONE", "trials_completed": 3}]))

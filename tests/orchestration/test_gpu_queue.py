@@ -15,7 +15,7 @@ import pytest
 from tools.orchestration.gpu_queue import GpuJob, GpuPoolFile, GpuProgressFile, GpuQueue, GpuJobResult, PoolEdit
 
 from tests.conftest import SilentLogger
-from unittest.mock import Mock
+from unittest.mock  import Mock
 
 
 class RecordingLogger(SilentLogger):

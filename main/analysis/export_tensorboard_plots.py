@@ -10,7 +10,7 @@ from _bootstrap import EnvironmentPinner
 def main() -> None:
     EnvironmentPinner.threads()
 
-    from configuration.diagnostics           import TensorboardExportEntryConfig
+    from configuration.diagnostics            import TensorboardExportEntryConfig
     from tools.diagnostics.tensorboard_export import TensorboardExportBatch
     from tools.runtime.config_cli             import ConfigCli
     from tools.monitoring.logger              import Logger

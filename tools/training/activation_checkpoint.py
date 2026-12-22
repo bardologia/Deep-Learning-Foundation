@@ -75,7 +75,7 @@ class ActivationCheckpointing:
 
         for name in names:
             parent_name, _, child_name = name.rpartition(".")
-            parent = model.get_submodule(parent_name) if parent_name else model
+            parent                     = model.get_submodule(parent_name) if parent_name else model
             setattr(parent, child_name, CheckpointedModule(getattr(parent, child_name)))
 
         logger.info(f"Activation checkpointing wraps {len(names)} module(s): {names}")

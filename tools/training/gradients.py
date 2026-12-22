@@ -24,8 +24,8 @@ class GradientClipper:
         self.epsilon    = config.gradient_clipper.clip_epsilon
         self.hist_freq  = config.gradient_clipper.log_histogram_freq
 
-        self.history: list[float] = []
-        self.n_recorded           = 0
+        self.history    : list[float] = []
+        self.n_recorded = 0
 
         self._adaptive_active_logged = False
 
@@ -137,7 +137,7 @@ class GradientClipper:
             return norm
 
         norm_before, norm_after = self._clip(model, norm, threshold)
-        clip_ratio = norm_after / (norm_before + self.epsilon)
+        clip_ratio              = norm_after / (norm_before + self.epsilon)
 
         self.tracker.log_scalar("optim/grad_clip_ratio", clip_ratio, global_step)
 

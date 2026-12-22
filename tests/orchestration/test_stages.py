@@ -214,10 +214,10 @@ def test_training_purges_unfinished_run_dir_on_resume(tmp_path, logger):
 
 
 def test_training_keeps_an_unfinished_run_dir_the_trainer_resumes_from(tmp_path, logger):
-    items  = ["m"]
-    config = _config(tmp_path, resume=True)
+    items                  = ["m"]
+    config                 = _config(tmp_path, resume=True)
     config.training.resume = True
-    stage  = QueuedTrainingStage(config=config, entry_script=Path("entry.py"), run_tag="t1", items=items, logger=logger)
+    stage                  = QueuedTrainingStage(config=config, entry_script=Path("entry.py"), run_tag="t1", items=items, logger=logger)
 
     item_dir = stage.stage_dir / "m"
     item_dir.mkdir(parents=True)
@@ -233,10 +233,10 @@ def test_training_keeps_an_unfinished_run_dir_the_trainer_resumes_from(tmp_path,
 
 
 def test_training_restarts_an_unfinished_run_dir_without_a_trainer_state(tmp_path, logger):
-    items  = ["m"]
-    config = _config(tmp_path, resume=True)
+    items                  = ["m"]
+    config                 = _config(tmp_path, resume=True)
     config.training.resume = True
-    stage  = QueuedTrainingStage(config=config, entry_script=Path("entry.py"), run_tag="t1", items=items, logger=logger)
+    stage                  = QueuedTrainingStage(config=config, entry_script=Path("entry.py"), run_tag="t1", items=items, logger=logger)
 
     item_dir = stage.stage_dir / "m"
     item_dir.mkdir(parents=True)

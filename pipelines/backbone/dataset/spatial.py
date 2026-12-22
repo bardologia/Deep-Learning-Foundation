@@ -144,8 +144,8 @@ class Patcher:
 
         if pw_spec is not None:
             pt, pb, pl, pr, mode = pw_spec
-            pad_width = [(0, 0)] * (sub.ndim - 2) + [(pt, pb), (pl, pr)]
-            sub       = np.pad(sub, pad_width, mode=mode)
+            pad_width            = [(0, 0)] * (sub.ndim - 2) + [(pt, pb), (pl, pr)]
+            sub                  = np.pad(sub, pad_width, mode=mode)
 
         return sub
 

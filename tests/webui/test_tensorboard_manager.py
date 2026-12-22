@@ -168,7 +168,7 @@ def test_ensure_spec_refuses_labels_or_paths_that_break_the_spec(manager, launch
 
 
 def test_a_dead_instance_is_replaced_rather_than_reused(manager, launcher, tmp_path):
-    first = manager.ensure(str(tmp_path / "runs"), "python")
+    first                    = manager.ensure(str(tmp_path / "runs"), "python")
     launcher.started[0].exit = 1
 
     second = manager.ensure(str(tmp_path / "runs"), "python")

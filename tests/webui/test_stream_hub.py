@@ -251,8 +251,8 @@ def test_subscribe_on_an_unknown_channel_is_refused_as_stale(hub):
 
 
 def test_subscribe_main_stream_replays_after_the_given_id(hub):
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
     for index in range(4):
         stream.publish({"type": "chunk", "data": f"c{index}"})
@@ -272,8 +272,8 @@ def test_subscribe_unknown_job_reports_the_error(hub):
 
 
 def test_subscribe_unit_tail_ignores_after_and_releases_on_unsubscribe(hub):
-    backend = FakeBackend()
-    tail    = unit_tail(hub.logger, "line 1", "line 2")
+    backend                     = FakeBackend()
+    tail                        = unit_tail(hub.logger, "line 1", "line 2")
     backend.units[("job-1", 3)] = tail
 
     channel = hub.open("page-1")
@@ -350,11 +350,11 @@ def test_stream_route_requires_the_channel_parameter(hub):
 
 
 def test_stream_route_sends_hello_then_tagged_events_until_the_channel_closes(hub):
-    router  = JobRouter(None, None, None, hub)
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    router                   = JobRouter(None, None, None, hub)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
-    handler = FakeHandler("GET", "/api/stream?channel=page-1")
+    handler                  = FakeHandler("GET", "/api/stream?channel=page-1")
 
     worker = pump_in_thread(router, handler)
     assert wait_until(lambda: hub.channel("page-1") is not None)
@@ -415,11 +415,11 @@ def test_stream_route_reconnect_replaces_the_channel_and_ends_the_old_pump(hub):
 
 
 def test_a_reconnect_resumes_the_job_stream_after_the_last_id_it_received(hub):
-    router  = JobRouter(None, None, None, hub)
-    backend = FakeBackend()
+    router                   = JobRouter(None, None, None, hub)
+    backend                  = FakeBackend()
     backend.streams["job-1"] = job_stream(3)
-    first   = FakeHandler("GET", "/api/stream?channel=page-1")
-    second  = FakeHandler("GET", "/api/stream?channel=page-1")
+    first                    = FakeHandler("GET", "/api/stream?channel=page-1")
+    second                   = FakeHandler("GET", "/api/stream?channel=page-1")
 
     pump_a = pump_in_thread(router, first)
     assert wait_until(lambda: hub.channel("page-1") is not None)
@@ -440,11 +440,11 @@ def test_a_reconnect_resumes_the_job_stream_after_the_last_id_it_received(hub):
 
 
 def test_stream_route_releases_the_channel_when_the_client_breaks_the_pipe(hub):
-    router  = JobRouter(None, None, None, hub)
-    backend = FakeBackend()
-    stream  = JobStream(hub.logger)
+    router                   = JobRouter(None, None, None, hub)
+    backend                  = FakeBackend()
+    stream                   = JobStream(hub.logger)
     backend.streams["job-1"] = stream
-    handler = FakeHandler("GET", "/api/stream?channel=page-1")
+    handler                  = FakeHandler("GET", "/api/stream?channel=page-1")
 
     worker = pump_in_thread(router, handler)
     assert wait_until(lambda: hub.channel("page-1") is not None)
@@ -519,9 +519,9 @@ def test_subscribe_route_answers_404_for_an_unknown_job_or_unit(hub):
 
 
 def test_unsubscribe_route_detaches_and_reports_the_attachment(hub):
-    backend = FakeBackend()
+    backend                  = FakeBackend()
     backend.streams["job-1"] = JobStream(hub.logger)
-    router = JobRouter(None, backend, None, hub)
+    router                   = JobRouter(None, backend, None, hub)
     hub.open("page-1")
     post(router, "/api/stream/page-1/subscribe", {"job_id": "job-1"})
 

@@ -58,7 +58,7 @@ def test_save_closes_figure(plotter, tmp_path):
 
 
 def test_shared_clim_basic():
-    arr = np.linspace(0.0, 100.0, 1000).astype(np.float32)
+    arr    = np.linspace(0.0, 100.0, 1000).astype(np.float32)
     lo, hi = PlotBase._shared_clim(arr, q_low=1.0, q_high=99.0)
     assert lo < hi
     assert lo == pytest.approx(np.percentile(arr, 1.0))
@@ -66,15 +66,15 @@ def test_shared_clim_basic():
 
 
 def test_shared_clim_ignores_nan():
-    arr = np.array([1.0, 2.0, 3.0, np.nan, 4.0], dtype=np.float32)
+    arr    = np.array([1.0, 2.0, 3.0, np.nan, 4.0], dtype=np.float32)
     lo, hi = PlotBase._shared_clim(arr, q_low=0.0, q_high=100.0)
     assert lo == pytest.approx(1.0)
     assert hi == pytest.approx(4.0)
 
 
 def test_shared_clim_multiple_arrays():
-    a = np.array([0.0, 1.0])
-    b = np.array([5.0, 10.0])
+    a      = np.array([0.0, 1.0])
+    b      = np.array([5.0, 10.0])
     lo, hi = PlotBase._shared_clim(a, b, q_low=0.0, q_high=100.0)
     assert lo == pytest.approx(0.0)
     assert hi == pytest.approx(10.0)
@@ -230,7 +230,7 @@ def test_imshow_target_window_with_clim(plotter, targets, tmp_path):
 
 @pytest.mark.dataset
 def test_shared_clim_target(targets):
-    layer = np.asarray(targets[1, :32, :32])
+    layer  = np.asarray(targets[1, :32, :32])
     lo, hi = PlotBase._shared_clim(layer, q_low=5.0, q_high=95.0)
     assert lo <= hi
     assert np.isfinite(lo) and np.isfinite(hi)

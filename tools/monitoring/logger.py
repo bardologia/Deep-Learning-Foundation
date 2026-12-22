@@ -37,8 +37,8 @@ from tools.runtime.detacher   import Detacher
 class LiveMonitor:
 
     def __init__(self, console: Console, title: str = "Training Monitor") -> None:
-        self.console = console
-        self.title   = title
+        self.console  = console
+        self.title    = title
         self._metrics : dict[str, Any] = {}
         self._live    : Optional[Live] = None
 
@@ -120,9 +120,9 @@ def _make_progress(console: Console, transient: bool = False) -> Progress:
         TaskProgressColumn(),
         TimeElapsedColumn(),
         TimeRemainingColumn(),
-        console=console,
-        transient=transient,
-        refresh_per_second=PROGRESS_REFRESH_HZ,
+        console            = console,
+        transient          = transient,
+        refresh_per_second = PROGRESS_REFRESH_HZ,
     )
 
 
@@ -144,7 +144,7 @@ class Logger:
         if self.log_dir:
             os.makedirs(self.log_dir, exist_ok=True)
 
-        self.console: Console = get_console()
+        self.console          : Console = get_console()
         self.logger           = logging.getLogger(name)
         self.logger.propagate = False
         if self.logger.hasHandlers():
@@ -153,7 +153,7 @@ class Logger:
                 self.logger.removeHandler(handler)
 
         level_name = str(level).upper()
-        log_level = self.LOG_LEVELS[level_name]
+        log_level  = self.LOG_LEVELS[level_name]
         self.logger.setLevel(log_level)
 
         rich_handler = RichHandler(

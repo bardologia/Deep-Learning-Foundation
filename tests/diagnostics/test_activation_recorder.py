@@ -215,9 +215,9 @@ class _PassThrough(torch.nn.Module):
 
 
 def test_channel_concentration_separates_uniform_from_collapsed():
-    uniform   = torch.ones(1, 4, 4, 4)
-    collapsed = torch.zeros(1, 4, 4, 4)
-    collapsed[:, 0] = 1000.0
+    uniform          = torch.ones(1, 4, 4, 4)
+    collapsed        = torch.zeros(1, 4, 4, 4)
+    collapsed[:, 0]  = 1000.0
     collapsed[:, 1:] = 0.001
 
     uniform_stats   = _record(_PassThrough(), [uniform])["layer"]

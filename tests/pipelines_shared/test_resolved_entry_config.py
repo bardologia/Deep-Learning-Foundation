@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass
 
 from pipelines.shared.config.resolved_entry_config import ResolvedEntryConfigWriter
-from tests.conftest                               import SilentLogger
+from tests.conftest                                import SilentLogger
 
 
 @dataclass

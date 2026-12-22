@@ -44,7 +44,7 @@ def test_wrapper_keeps_state_dict_keys_identical():
 
 def test_wrapper_reproduces_loss_and_gradients():
     plain, wrapped = _pair()
-    x = torch.randn(2, 2, 8, 8, generator=torch.Generator().manual_seed(1))
+    x              = torch.randn(2, 2, 8, 8, generator=torch.Generator().manual_seed(1))
 
     plain.train()
     wrapped.train()

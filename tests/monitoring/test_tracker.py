@@ -6,7 +6,7 @@ import pytest
 
 from tests.conftest           import RecordingWriter
 from tools.monitoring.tracker import Tracker
-from unittest.mock import Mock
+from unittest.mock            import Mock
 
 
 def test_active_false_without_writer():

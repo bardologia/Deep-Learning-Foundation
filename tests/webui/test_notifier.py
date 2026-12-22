@@ -48,8 +48,8 @@ def sent(notifier, monkeypatch):
 @pytest.fixture
 def capture_server():
     CaptureHandler.requests = []
-    server = ThreadingHTTPServer(("127.0.0.1", 0), CaptureHandler)
-    worker = threading.Thread(target=server.serve_forever, daemon=True)
+    server                  = ThreadingHTTPServer(("127.0.0.1", 0), CaptureHandler)
+    worker                  = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     yield f"http://127.0.0.1:{server.server_address[1]}"
     server.shutdown()

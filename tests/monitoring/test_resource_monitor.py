@@ -8,7 +8,7 @@ import pytest
 
 import tools.monitoring.resource_monitor as rm
 from tools.monitoring.resource_monitor import ResourceMonitor
-from unittest.mock import Mock
+from unittest.mock                     import Mock
 
 
 class FakeConfig:
@@ -75,7 +75,7 @@ def test_missing_config_field_raises():
 
 
 def test_renamed_config_field_raises():
-    cfg = FakeConfig()
+    cfg                 = FakeConfig()
     cfg.poll_interval_s = cfg.poll_interval_sec
     del cfg.poll_interval_sec
 

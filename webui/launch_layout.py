@@ -75,10 +75,10 @@ class LaunchLayout:
     ]
 
     TEMPLATES = {
-        "loss": [
+        "loss"               : [
             {"title": "Loss", "fields": ["kind", "huber_delta", {"path": "channel_weights", "widget": {"kind": "multi", "numeric": True, "placeholder": "add weight, Enter", "empty": "every target channel weighs 1"}}]},
         ],
-        "training_queue": [
+        "training_queue"     : [
             {"title": "Schedule", "fields": [
                 {"path": "epochs", "widget": NUM_EPOCHS},
                 "scheduler_epochs",
@@ -138,16 +138,16 @@ class LaunchLayout:
                 "use_symmetric_padding",
             ]},
         ],
-        "paths_rest": [
+        "paths_rest"         : [
             {"title": "Run paths", "fields": ["log_base_dir", "fingerprint_dataset"]},
         ],
-        "paths_train": [
+        "paths_train"        : [
             {"title": "Run paths", "fields": ["fingerprint_dataset"]},
         ],
-        "normalization": [
+        "normalization"      : [
             {"title": "Strategy", "fields": ["inputs", "targets"]},
         ],
-        "augmentation": [
+        "augmentation"       : [
             {"title": "Flips", "fields": [
                 {"path": "p_flip_h", "widget": NUM_PROB},
                 {"path": "p_flip_v", "widget": NUM_PROB},
@@ -155,14 +155,14 @@ class LaunchLayout:
             ]},
             {"title": "Noise", "fields": [{"path": "p_noise", "widget": NUM_PROB}, "noise_std"]},
         ],
-        "augmentation_flips": [
+        "augmentation_flips" : [
             {"title": "Flips", "fields": [
                 {"path": "p_flip_h", "widget": NUM_PROB},
                 {"path": "p_flip_v", "widget": NUM_PROB},
                 {"path": "p_rot90", "widget": NUM_PROB},
             ]},
         ],
-        "inference_full": [
+        "inference_full"     : [
             {"title": "Run", "fields": ["run_directory", "output_subdir", "device", "log_level", {"path": "seed", "widget": NUM_SEED}]},
             {"title": "Execution", "fields": [
                 "split",
@@ -179,7 +179,7 @@ class LaunchLayout:
                 "paths.report_filename",
             ]},
         ],
-        "inference_queue": [
+        "inference_queue"    : [
             {"title": "Execution", "fields": [
                 "split",
                 "checkpoint_name",
@@ -189,7 +189,7 @@ class LaunchLayout:
             ]},
             *INFERENCE_REPORT_GROUPS,
         ],
-        "inference_target": [
+        "inference_target"   : [
             {"title": "Dataset", "fields": [
                 {"gate": "enabled", "fields": [{"path": "dataset_path", "widget": PICK_DATASET}]},
             ]},
@@ -219,8 +219,8 @@ class LaunchLayout:
     INFERENCE_TARGET_NOTE = "Scores every selected run on the test split of a dataset it was never trained on. The run keeps its checkpoint and training normalization, so the target must carry the same input and target channels. Stamps land under <run>/cross_dataset/<dataset>/, apart from the run's own inference, and split must stay test."
 
     INFER_BACKBONE_LAYOUT = {
-        "essentials": InferenceEssentials.for_block("inference.split"),
-        "sections": [
+        "essentials" : InferenceEssentials.for_block("inference.split"),
+        "sections"   : [
             {"key": "backbone", "title": "Backbone", "panels": [
                 {"kind": "fields", "title": "Backbone inference", "template": "inference_full", "at": "inference"},
                 {"kind": "fields", "title": "Target dataset", "note": INFERENCE_TARGET_NOTE, "template": "inference_target", "at": "inference.target"},
@@ -258,8 +258,8 @@ class LaunchLayout:
             ],
         },
         "train_backbone": {
-            "essentials": TRAIN_ESSENTIALS,
-            "sections": [
+            "essentials" : TRAIN_ESSENTIALS,
+            "sections"   : [
                 {"key": "model", "title": "Model", "panels": [
                     {"kind": "special", "panel": "model_card", "fields": ["backbone_name"]},
                     {"kind": "special", "panel": "arch_overrides", "modelFrom": "backbone_name", "fields": ["model_overrides"]},
@@ -292,7 +292,7 @@ class LaunchLayout:
         },
         "infer_backbone":            INFER_BACKBONE_LAYOUT,
         "benchmark": {
-            "essentials": [
+            "essentials" : [
                 "run_tag",
                 {"path": "gpus", "widget": GPU_MANY},
                 {"path": "paths.dataset_path", "widget": PICK_DATASET},
@@ -303,7 +303,7 @@ class LaunchLayout:
                 {"path": "stage", "widget": CH_STAGE},
                 "poll_interval_s",
             ],
-            "sections": [
+            "sections"   : [
                 {"key": "sweep", "title": "Sweep", "panels": [
                     {"kind": "hidden", "fields": ["gpus_file"]},
                     {"kind": "special", "panel": "model_toggle", "fields": ["skip_models"]},
@@ -332,7 +332,7 @@ class LaunchLayout:
             ],
         },
         "cross_validate": {
-            "essentials": [
+            "essentials" : [
                 "run_tag",
                 {"path": "gpus", "widget": GPU_MANY},
                 {"path": "paths.dataset_path", "widget": PICK_DATASET},
@@ -343,7 +343,7 @@ class LaunchLayout:
                 {"path": "stage", "widget": CH_STAGE},
                 "poll_interval_s",
             ],
-            "sections": [
+            "sections"   : [
                 {"key": "model", "title": "Model", "panels": [
                     {"kind": "special", "panel": "model_card", "fields": ["backbone_name"]},
                     {"kind": "special", "panel": "arch_overrides", "modelFrom": "backbone_name", "fields": ["model_overrides"]},
@@ -375,7 +375,7 @@ class LaunchLayout:
             ],
         },
         "tune": {
-            "essentials": [
+            "essentials" : [
                 "run_tag",
                 {"path": "resume_from", "widget": {"kind": "dataset", "mode": "resume_runs", "baseFrom": "paths.log_base_dir"}},
                 {"path": "stage", "widget": CH_STAGE},
@@ -383,7 +383,7 @@ class LaunchLayout:
                 {"path": "n_workers", "widget": TUNE_WORKERS},
                 {"path": "paths.dataset_path", "widget": PICK_DATASET},
             ],
-            "sections": [
+            "sections"   : [
                 {"key": "search", "title": "Search", "panels": [
                     {"kind": "hidden", "fields": ["gpus_file"]},
                     {"kind": "special", "panel": "model_toggle", "fields": ["skip_models"]},

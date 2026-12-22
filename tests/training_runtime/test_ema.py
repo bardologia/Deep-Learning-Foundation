@@ -5,7 +5,7 @@ import pytest
 import torch
 
 from tools.training.checkpoint import WeightEma
-from unittest.mock import Mock
+from unittest.mock             import Mock
 
 
 def _model(fill: float = 1.0) -> torch.nn.Module:

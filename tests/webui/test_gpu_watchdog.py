@@ -118,8 +118,8 @@ def test_an_unknown_occupancy_leaves_the_intrusion_state_alone(tmp_path):
 
 def test_clean_finish_during_intrusion_is_not_critical(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "j1"}
-    processes.fates = {"j1": "finished"}
+    processes.jobs              = {100: "j1"}
+    processes.fates             = {"j1": "finished"}
 
     _invaded(watchdog, system)
 
@@ -135,8 +135,8 @@ def test_clean_finish_during_intrusion_is_not_critical(tmp_path):
 
 def test_crash_during_intrusion_window_is_critical(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "j1"}
-    processes.fates = {"j1": "crashed"}
+    processes.jobs              = {100: "j1"}
+    processes.fates             = {"j1": "crashed"}
 
     _invaded(watchdog, system)
 
@@ -152,8 +152,8 @@ def test_crash_during_intrusion_window_is_critical(tmp_path):
 
 def test_user_stopped_job_is_not_critical(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "j1"}
-    processes.fates = {"j1": "stopped"}
+    processes.jobs              = {100: "j1"}
+    processes.fates             = {"j1": "stopped"}
 
     _invaded(watchdog, system)
 
@@ -212,8 +212,8 @@ def test_a_persisting_intruder_is_not_bounced(tmp_path):
 
 def test_pending_fate_defers_until_exit_resolves(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "j1"}
-    processes.fates = {"j1": "pending"}
+    processes.jobs              = {100: "j1"}
+    processes.fates             = {"j1": "pending"}
 
     _invaded(watchdog, system)
 
@@ -243,8 +243,8 @@ def test_an_intrusion_is_pushed_through_the_notifier(tmp_path):
 
 def test_a_critical_escalation_is_pushed_as_urgent(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "job-1"}
-    processes.fates = {"job-1": "crashed"}
+    processes.jobs              = {100: "job-1"}
+    processes.fates             = {"job-1": "crashed"}
 
     _invaded(watchdog, system)
     system.occupancy = [_device([_proc(200, "them")])]
@@ -259,8 +259,8 @@ def test_a_critical_escalation_is_pushed_as_urgent(tmp_path):
 
 def test_state_hands_out_incident_record_copies(tmp_path):
     watchdog, system, processes = _watchdog(tmp_path)
-    processes.jobs  = {100: "j1"}
-    processes.fates = {"j1": "crashed"}
+    processes.jobs              = {100: "j1"}
+    processes.fates             = {"j1": "crashed"}
 
     _invaded(watchdog, system)
     snapshot = watchdog.state()["active"][0]

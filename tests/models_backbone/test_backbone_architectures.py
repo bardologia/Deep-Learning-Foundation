@@ -155,8 +155,8 @@ def test_local_cnn_block_kernels_control_the_receptive_field():
     model, _ = get_backbone("local_cnn", in_channels=3, out_channels=6, features=[8, 8], block_kernels=[3, 1])
     model    = model.eval()
 
-    base  = torch.zeros(1, 3, 17, 17)
-    poked = base.clone()
+    base              = torch.zeros(1, 3, 17, 17)
+    poked             = base.clone()
     poked[0, :, 0, 0] = 5.0
 
     with torch.no_grad():
@@ -171,8 +171,8 @@ def test_local_cnn_all_1x1_kernels_are_pixelwise():
     model, _ = get_backbone("local_cnn", in_channels=3, out_channels=6, features=[8, 8], block_kernels=[1, 1])
     model    = model.eval()
 
-    base  = torch.zeros(1, 3, 5, 5)
-    poked = base.clone()
+    base              = torch.zeros(1, 3, 5, 5)
+    poked             = base.clone()
     poked[0, :, 1, 1] = 5.0
 
     with torch.no_grad():

@@ -177,9 +177,9 @@ def test_a_directory_without_any_recording_keeps_the_launch_settings(tmp_path):
 
 
 def test_sweep_recording_keeps_the_earlier_configuration_when_it_changes(tmp_path):
-    root = tmp_path / "sweep"
-    first  = BackboneEntryConfig()
-    second = BackboneEntryConfig()
+    root                   = tmp_path / "sweep"
+    first                  = BackboneEntryConfig()
+    second                 = BackboneEntryConfig()
     second.training.epochs = 99
 
     SweepRecording.write(root, first)

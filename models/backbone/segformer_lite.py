@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 from configuration.architectures import SegFormerLiteConfig
@@ -19,8 +19,8 @@ class OverlapPatchEmbedding(nn.Module):
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, int, int]:
         x          = self.projection(x)
         _, _, h, w = x.shape
-        x = x.flatten(2).transpose(1, 2)
-        x = self.norm(x)
+        x          = x.flatten(2).transpose(1, 2)
+        x          = self.norm(x)
         return x, h, w
 
 
@@ -38,10 +38,10 @@ class EfficientSelfAttention(nn.Module):
     def forward(self, x: torch.Tensor, h: int, w: int) -> torch.Tensor:
         if self.sr_ratio > 1:
             B, N, C = x.shape
-            kv = x.transpose(1, 2).reshape(B, C, h, w)
-            kv = self.spatial_reduction(kv)
-            kv = kv.flatten(2).transpose(1, 2)
-            kv = self.sr_norm(kv)
+            kv      = x.transpose(1, 2).reshape(B, C, h, w)
+            kv      = self.spatial_reduction(kv)
+            kv      = kv.flatten(2).transpose(1, 2)
+            kv      = self.sr_norm(kv)
         else:
             kv = x
 
@@ -102,7 +102,7 @@ class SegFormerStage(nn.Module):
         for block in self.blocks:
             x = block(x, h, w)
 
-        x = self.norm(x)
+        x       = self.norm(x)
         B, N, C = x.shape
         return x.transpose(1, 2).reshape(B, C, h, w)
 
@@ -115,8 +115,8 @@ class SegFormerLite(nn.Module, OutputHeadMixin):
             config = SegFormerLiteConfig()
         self.config = config
 
-        dims     = config.embedding_dims
-        n_stages = len(dims)
+        dims         = config.embedding_dims
+        n_stages     = len(dims)
         kernel_sizes = [7] + [3] * (n_stages - 1)
         strides      = [4] + [2] * (n_stages - 1)
 
@@ -125,8 +125,8 @@ class SegFormerLite(nn.Module, OutputHeadMixin):
 
         self.patch_embeddings = nn.ModuleList()
         self.encoder_stages   = nn.ModuleList()
-        channels    = config.in_channels
-        block_index = 0
+        channels              = config.in_channels
+        block_index           = 0
         for stage_index in range(n_stages):
             self.patch_embeddings.append(OverlapPatchEmbedding(channels, dims[stage_index], kernel_sizes[stage_index], strides[stage_index]))
 

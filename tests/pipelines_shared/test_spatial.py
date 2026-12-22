@@ -56,7 +56,7 @@ def test_extract_covers_every_pixel_when_unpadded():
     patcher = Patcher.build(spatial_size=(H, W), patch_size=(32, 32), stride=(32, 32))
 
     for idx in range(patcher.grid.number_of_patches):
-        v0c, v1c, h0c, h1c, _ = patcher._patch_coords[idx]
+        v0c, v1c, h0c, h1c, _    = patcher._patch_coords[idx]
         array[v0c:v1c, h0c:h1c] += 1
 
     assert np.all(array >= 1)
@@ -116,7 +116,7 @@ def test_rectangular_patch_covers_every_pixel():
     patcher = Patcher.build(spatial_size=(H, W), patch_size=(16, 32), stride=(8, 16))
 
     for idx in range(patcher.grid.number_of_patches):
-        v0c, v1c, h0c, h1c, _ = patcher._patch_coords[idx]
+        v0c, v1c, h0c, h1c, _    = patcher._patch_coords[idx]
         array[v0c:v1c, h0c:h1c] += 1
 
     assert np.all(array >= 1)

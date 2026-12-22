@@ -120,7 +120,7 @@ def test_the_unattended_run_writes_a_complete_profile(tmp_path, logger_stub):
 
 
 def test_the_default_roots_are_the_checkout_reference_layout(tmp_path, logger_stub):
-    setup = _setup(tmp_path, logger_stub)
+    setup                  = _setup(tmp_path, logger_stub)
     setup.prompter.answers = {}
     setup.run()
 
@@ -232,8 +232,8 @@ def test_verification_quotes_torch_when_a_detected_gpu_is_unusable(tmp_path, log
     interpreter.write_text("#!/bin/sh\necho 'torch/cuda/__init__.py:1: UserWarning: CUDA initialization: The NVIDIA driver on your system is too old (found version 12080).' >&2\necho '{\"torch\": \"2.8.0\", \"cuda\": false, \"devices\": 0}'\n")
     interpreter.chmod(0o755)
 
-    setup.verify_env = True
-    setup.facts      = dict(FACTS)
+    setup.verify_env              = True
+    setup.facts                   = dict(FACTS)
     setup.profile.data["machine"] = {"interpreter": str(interpreter)}
     monkeypatch.setattr(setup.logger, "warning", warnings.append)
 

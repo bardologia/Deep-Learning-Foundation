@@ -98,9 +98,9 @@ def test_the_scheduler_skips_only_runs_scored_on_the_same_target(tmp_path):
     target = TargetDataset.of(block)
     runs   = tmp_path / "runs"
 
-    own_only    = _run(runs / "own_only")
+    own_only      = _run(runs / "own_only")
     other_dataset = _run(runs / "other_dataset")
-    scored      = _run(runs / "scored")
+    scored        = _run(runs / "scored")
 
     own_stamp = InferenceLayout.base(own_only) / "20260101_000000"
     own_stamp.mkdir(parents=True)

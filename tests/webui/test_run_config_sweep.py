@@ -4,9 +4,9 @@ from __future__ import annotations
 import sys
 import typing
 
-from enum import Enum
+from enum      import Enum
 from importlib import import_module
-from pathlib import Path
+from pathlib   import Path
 
 import pytest
 

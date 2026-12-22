@@ -224,7 +224,7 @@ class WeightAnalyzer:
         gram       = np.abs(normalized @ normalized.T)
         np.fill_diagonal(gram, 0.0)
 
-        alive    = row_norms > 0
+        alive     = row_norms > 0
         pair_mask = np.triu(gram >= self.config.thresholds.duplicate_cosine, k=1)
         pair_mask = pair_mask & alive[:, None] & alive[None, :]
         return int(pair_mask.sum())

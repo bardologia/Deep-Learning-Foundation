@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import inspect
 import json
-from datetime import datetime, timedelta
-from pathlib  import Path
+from datetime      import datetime, timedelta
+from pathlib       import Path
 from unittest.mock import Mock
 
 import optuna
@@ -119,7 +119,7 @@ def test_search_space_joins_the_switched_on_groups(tune_cfg):
 
     tune_cfg.search_batch = True
     tune_cfg.batch_sizes  = [128, 256]
-    space = SearchSpace.of(UNetConfig, tune_cfg)
+    space                 = SearchSpace.of(UNetConfig, tune_cfg)
     assert space["batch_size"] == {"type": "categorical", "choices": [128, 256]}
     assert SearchSpace.model_params({"encoder_lr": 1e-3, "batch_size": 128}) == {"encoder_lr": 1e-3}
     assert SearchSpace.describe(tune_cfg) == "lr+batch"
@@ -193,7 +193,7 @@ def test_target_stop_counts_pruned_trials_as_the_scheduler_does_but_not_failed_o
 def test_stop_rules_name_the_rule_that_ended_the_run(fake_logger, tune_cfg):
     tune_cfg.plateau_patience = 2
     tune_cfg.time_budget_h    = 1.0
-    rules = StudyStopRules(tune_cfg, fake_logger)
+    rules                     = StudyStopRules(tune_cfg, fake_logger)
 
     assert rules.reason(n_trials=5, trials_run=5, elapsed_s=10.0) == StudyStopRules.WORKER_SHARE
     assert rules.reason(n_trials=5, trials_run=2, elapsed_s=3600.0) == StudyStopRules.TIME_BUDGET
@@ -209,9 +209,9 @@ def test_stop_rules_name_the_rule_that_ended_the_run(fake_logger, tune_cfg):
 
 def test_optimize_records_the_stop_reason_in_the_snapshot_and_the_worker_tally(fake_logger, tune_cfg, tmp_path):
     tune_cfg.n_trials = 3
-    rules    = StudyStopRules(tune_cfg, fake_logger)
-    progress = StudyProgress(tmp_path, {"x": {"type": "float", "low": 0.0, "high": 1.0}}, rules, fake_logger)
-    study    = optuna.create_study(direction="minimize", sampler=optuna.samplers.RandomSampler(seed=0))
+    rules             = StudyStopRules(tune_cfg, fake_logger)
+    progress          = StudyProgress(tmp_path, {"x": {"type": "float", "low": 0.0, "high": 1.0}}, rules, fake_logger)
+    study             = optuna.create_study(direction="minimize", sampler=optuna.samplers.RandomSampler(seed=0))
 
     reason  = rules.optimize(study, lambda trial: trial.suggest_float("x", 0.0, 1.0), 5, progress, [])
     written = json.loads((tmp_path / "study_progress.json").read_text())
@@ -230,10 +230,10 @@ def test_optimize_records_the_stop_reason_in_the_snapshot_and_the_worker_tally(f
 
 def test_study_progress_snapshot_counts_states_best_stall_and_rate(fake_logger, tune_cfg, tmp_path):
     tune_cfg.plateau_patience = 3
-    space    = {"dropout": {"type": "float", "low": 0.0, "high": 0.5}, "features": {"type": "indexed_categorical", "choices": [[32, 64], [64, 128]]}}
-    progress = StudyProgress(tmp_path, space, StudyStopRules(tune_cfg, fake_logger), fake_logger)
-    study    = optuna.create_study(direction="minimize")
-    dists    = {"dropout": optuna.distributions.FloatDistribution(0.0, 0.5), "features__idx": optuna.distributions.CategoricalDistribution([0, 1])}
+    space                     = {"dropout": {"type": "float", "low": 0.0, "high": 0.5}, "features": {"type": "indexed_categorical", "choices": [[32, 64], [64, 128]]}}
+    progress                  = StudyProgress(tmp_path, space, StudyStopRules(tune_cfg, fake_logger), fake_logger)
+    study                     = optuna.create_study(direction="minimize")
+    dists                     = {"dropout": optuna.distributions.FloatDistribution(0.0, 0.5), "features__idx": optuna.distributions.CategoricalDistribution([0, 1])}
 
     study.add_trial(optuna.trial.create_trial(value=0.5, state=TrialState.COMPLETE, params={"dropout": 0.1, "features__idx": 1}, distributions=dists))
     study.add_trial(optuna.trial.create_trial(value=0.3, state=TrialState.COMPLETE, params={"dropout": 0.2, "features__idx": 0}, distributions=dists))
@@ -381,9 +381,9 @@ def _never_called(trial):
 
 def test_a_worker_attaching_to_a_study_at_its_target_runs_no_trial(fake_logger, tune_cfg, tmp_path):
     tune_cfg.n_trials = 2
-    rules    = StudyStopRules(tune_cfg, fake_logger)
-    progress = StudyProgress(tmp_path, {}, rules, fake_logger)
-    study    = _study_with_values([0.5, 0.4])
+    rules             = StudyStopRules(tune_cfg, fake_logger)
+    progress          = StudyProgress(tmp_path, {}, rules, fake_logger)
+    study             = _study_with_values([0.5, 0.4])
 
     reason = rules.optimize(study, _never_called, 3, progress, [])
 
@@ -397,8 +397,8 @@ def test_a_worker_attaching_to_a_study_at_its_target_runs_no_trial(fake_logger, 
 def test_a_worker_attaching_to_a_plateaued_study_runs_no_trial(fake_logger, tune_cfg, tmp_path):
     tune_cfg.n_trials         = 50
     tune_cfg.plateau_patience = 2
-    rules    = StudyStopRules(tune_cfg, fake_logger)
-    progress = StudyProgress(tmp_path, {}, rules, fake_logger)
+    rules                     = StudyStopRules(tune_cfg, fake_logger)
+    progress                  = StudyProgress(tmp_path, {}, rules, fake_logger)
 
     assert rules.already_met(_study_with_values([1.0, 0.9])) is None
     assert rules.optimize(_study_with_values([1.0, 1.0, None]), _never_called, 3, progress, []) == StudyStopRules.PLATEAU

@@ -96,8 +96,8 @@ def test_flatness_radius_interpolates_the_doubling_step():
 
 
 def test_flatness_radius_censors_a_flat_cut():
-    alphas = np.linspace(-0.5, 0.5, 21)
-    cut    = np.full(21, 1.0)
+    alphas  = np.linspace(-0.5, 0.5, 21)
+    cut     = np.full(21, 1.0)
     cut[10] = 0.999
 
     radius = CutDiagnostics.flatness_radius(alphas, cut)

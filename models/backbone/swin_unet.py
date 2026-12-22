@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 from configuration.architectures import SwinUNetConfig
@@ -28,15 +28,15 @@ class WindowAttention(nn.Module):
         )
         nn.init.trunc_normal_(self.relative_position_bias_table, std=0.02)
 
-        coordinates     = torch.arange(window_size)
-        grid            = torch.stack(torch.meshgrid(coordinates, coordinates, indexing="ij"))
-        grid_flat       = grid.reshape(2, -1)
-        relative_coords = grid_flat[:, :, None] - grid_flat[:, None, :]
-        relative_coords = relative_coords.permute(1, 2, 0).contiguous()
+        coordinates               = torch.arange(window_size)
+        grid                      = torch.stack(torch.meshgrid(coordinates, coordinates, indexing="ij"))
+        grid_flat                 = grid.reshape(2, -1)
+        relative_coords           = grid_flat[:, :, None] - grid_flat[:, None, :]
+        relative_coords           = relative_coords.permute(1, 2, 0).contiguous()
         relative_coords[:, :, 0] += window_size - 1
         relative_coords[:, :, 1] += window_size - 1
         relative_coords[:, :, 0] *= 2 * window_size - 1
-        relative_position_index = relative_coords.sum(-1)
+        relative_position_index   = relative_coords.sum(-1)
         self.register_buffer("relative_position_index", relative_position_index)
 
     def forward(self, x: torch.Tensor, attention_mask: torch.Tensor | None = None) -> torch.Tensor:
@@ -182,9 +182,9 @@ class SwinTransformerBlock(nn.Module):
             x_2d = x_2d[:, :height, :width, :]
 
         attention_output = x_2d.reshape(batch_size, height * width, channels)
-        x = shortcut + self.drop_path(attention_output)
-        normalized = self.norm_2(x)
-        x = x + self.drop_path(self.feed_forward(normalized))
+        x                = shortcut + self.drop_path(attention_output)
+        normalized       = self.norm_2(x)
+        x                = x + self.drop_path(self.feed_forward(normalized))
         return x
 
 class PatchMerging(nn.Module):
@@ -201,8 +201,8 @@ class PatchMerging(nn.Module):
             pad_bottom = height % 2
             pad_right  = width % 2
             x          = functional.pad(x, (0, 0, 0, pad_right, 0, pad_bottom))
-            height += pad_bottom
-            width += pad_right
+            height    += pad_bottom
+            width     += pad_right
         top_left     = x[:, 0::2, 0::2, :]
         top_right    = x[:, 0::2, 1::2, :]
         bottom_left  = x[:, 1::2, 0::2, :]
@@ -225,13 +225,13 @@ class PatchExpanding(nn.Module):
 
     def forward(self, x: torch.Tensor, height: int, width: int) -> tuple[torch.Tensor, int, int]:
         batch_size, _, _ = x.shape
-        x = self.expand(x)
-        x = x.view(batch_size, height, width, 4, self.output_dim)
-        x = x.view(batch_size, height, width, 2, 2, self.output_dim)
-        x = x.permute(0, 1, 3, 2, 4, 5).contiguous()
-        x = x.view(batch_size, height * 2, width * 2, self.output_dim)
-        x = self.norm(x)
-        x = x.view(batch_size, -1, self.output_dim)
+        x                = self.expand(x)
+        x                = x.view(batch_size, height, width, 4, self.output_dim)
+        x                = x.view(batch_size, height, width, 2, 2, self.output_dim)
+        x                = x.permute(0, 1, 3, 2, 4, 5).contiguous()
+        x                = x.view(batch_size, height * 2, width * 2, self.output_dim)
+        x                = self.norm(x)
+        x                = x.view(batch_size, -1, self.output_dim)
         return x, height * 2, width * 2
 
 
@@ -362,7 +362,7 @@ class SwinUNet(nn.Module, OutputHeadMixin):
         x = self.patch_norm(x)
 
         encoder_outputs = []
-        height, width = grid_height, grid_width
+        height, width   = grid_height, grid_width
         for stage_index, (encoder_stage, downsample) in enumerate(
             zip(self.encoder_stages, self.downsample_layers)
         ):
@@ -377,14 +377,14 @@ class SwinUNet(nn.Module, OutputHeadMixin):
             zip(self.upsample_layers, self.skip_projections, self.decoder_stages)
         ):
             skip_tokens, skip_height, skip_width = encoder_outputs[-(stage_index + 2)]
-            x, height, width = upsample(x, height, width)
+            x, height, width                     = upsample(x, height, width)
 
             if x.shape[1] != skip_tokens.shape[1]:
-                feature_map = FeatureGeometry.tokens_to_feature_map(x, height, width)
-                skip_map    = FeatureGeometry.tokens_to_feature_map(skip_tokens, skip_height, skip_width)
-                feature_map = FeatureGeometry.match_spatial_size(source=feature_map, reference=skip_map)
+                feature_map   = FeatureGeometry.tokens_to_feature_map(x, height, width)
+                skip_map      = FeatureGeometry.tokens_to_feature_map(skip_tokens, skip_height, skip_width)
+                feature_map   = FeatureGeometry.match_spatial_size(source=feature_map, reference=skip_map)
                 height, width = skip_height, skip_width
-                x = feature_map.flatten(2).transpose(1, 2)
+                x             = feature_map.flatten(2).transpose(1, 2)
 
             x = torch.cat([x, skip_tokens], dim=-1)
             x = skip_projection(x)

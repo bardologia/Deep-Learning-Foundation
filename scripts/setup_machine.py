@@ -285,18 +285,18 @@ class MachineSetup:
 
         ntfy = self.prompter.confirm("ntfy_enabled", "Send job notifications to your phone through ntfy?", bool(ntfy_prev.get("enabled")), "Install the ntfy app, subscribe to a secret topic name, and enter it here.")
         if ntfy:
-            topic  = self.prompter.ask("ntfy_topic", "ntfy topic", ntfy_prev.get("topic", ""), "", Validators.topic)
-            server = self.prompter.ask("ntfy_server", "ntfy server", ntfy_prev.get("server", "https://ntfy.sh"), "")
+            topic                     = self.prompter.ask("ntfy_topic", "ntfy topic", ntfy_prev.get("topic", ""), "", Validators.topic)
+            server                    = self.prompter.ask("ntfy_server", "ntfy server", ntfy_prev.get("server", "https://ntfy.sh"), "")
             self.profile.data["ntfy"] = {"enabled": True, "topic": topic, "server": server.rstrip("/")}
         else:
             self.profile.data["ntfy"] = {"enabled": False, "topic": ntfy_prev.get("topic", ""), "server": ntfy_prev.get("server", "https://ntfy.sh")}
 
         mail = self.prompter.confirm("mail_enabled", "Mail experiment reports from this machine?", bool(mail_prev.get("recipient")), "Uses a Gmail app password read from REPORT_MAIL_PASSWORD at send time; the password is never stored here.")
         if mail:
-            sender    = self.prompter.ask("mail_sender", "Sending address (the SMTP login)", mail_prev.get("sender", ""), "", Validators.email)
-            recipient = self.prompter.ask("mail_recipient", "Recipient address", mail_prev.get("recipient", sender), "", Validators.email)
-            host      = self.prompter.ask("mail_smtp_host", "SMTP host", mail_prev.get("smtp_host", "smtp.gmail.com"), "", Validators.host)
-            port      = self.prompter.ask("mail_smtp_port", "SMTP port", str(mail_prev.get("smtp_port", 465)), "", Validators.positive_int)
+            sender                    = self.prompter.ask("mail_sender", "Sending address (the SMTP login)", mail_prev.get("sender", ""), "", Validators.email)
+            recipient                 = self.prompter.ask("mail_recipient", "Recipient address", mail_prev.get("recipient", sender), "", Validators.email)
+            host                      = self.prompter.ask("mail_smtp_host", "SMTP host", mail_prev.get("smtp_host", "smtp.gmail.com"), "", Validators.host)
+            port                      = self.prompter.ask("mail_smtp_port", "SMTP port", str(mail_prev.get("smtp_port", 465)), "", Validators.positive_int)
             self.profile.data["mail"] = {"sender": sender, "recipient": recipient, "smtp_host": host, "smtp_port": int(port)}
         else:
             self.profile.data["mail"] = {"sender": "", "recipient": "", "smtp_host": mail_prev.get("smtp_host", "smtp.gmail.com"), "smtp_port": mail_prev.get("smtp_port", 465)}

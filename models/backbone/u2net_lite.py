@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 from configuration.architectures import U2NetLiteConfig
@@ -34,7 +34,7 @@ class RSU(nn.Module):
         x_in = self.conv_in(x)
 
         encoder_outputs = []
-        x = x_in
+        x               = x_in
         for index, conv in enumerate(self.encoder_convs):
             x = conv(x)
             encoder_outputs.append(x)
@@ -78,7 +78,7 @@ class RSUDilated(nn.Module):
         x_in = self.conv_in(x)
 
         encoder_outputs = []
-        x = x_in
+        x               = x_in
         for conv in self.encoder_convs:
             x = conv(x)
             encoder_outputs.append(x)

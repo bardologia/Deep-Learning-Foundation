@@ -4,7 +4,7 @@ from __future__ import annotations
 import shutil
 import time
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib     import Path
 
 from pipelines.backbone.inference.loader import RunLoader
 from tools.data.io                       import FileIO

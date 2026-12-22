@@ -7,7 +7,7 @@ import torch
 
 from torch.utils.data import TensorDataset
 
-from configuration.diagnostics              import TrainingProfileEntryConfig
+from configuration.diagnostics             import TrainingProfileEntryConfig
 from configuration.training.general.loss   import LossConfig
 from pipelines.backbone.training.loss      import Loss
 from pipelines.backbone.training.profiling import FeedAdapter, FeedTarget, TrainingProfilePipeline

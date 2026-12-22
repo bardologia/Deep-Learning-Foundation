@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import torch
-from torch.profiler import ProfilerActivity, profile, schedule
+from torch.profiler   import ProfilerActivity, profile, schedule
 from torch.utils.data import DataLoader
 
 from tools.data.io import FileIO

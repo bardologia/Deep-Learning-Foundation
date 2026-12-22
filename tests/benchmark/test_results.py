@@ -477,7 +477,7 @@ def test_seed_collector_keeps_the_per_run_records_beside_the_aggregates(tmp_path
 def test_seed_collector_keeps_the_training_result_of_a_unit_in_a_renamed_directory(tmp_path, recording_logger):
     run_dir = _seeded_benchmark_run(tmp_path, {"seed1": {"rmse_mean": 2.0}, "seed2": {"rmse_mean": 4.0}})
 
-    results = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
+    results            = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
     results[1]["name"] = "unet-mse-hv/seed2"
     FileIO.save_json(results, run_dir / "pipeline" / "training_results.json")
 

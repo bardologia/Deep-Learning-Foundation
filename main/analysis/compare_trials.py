@@ -14,7 +14,7 @@ from tools.runtime.run_tag import RunTag
 def main() -> None:
     EnvironmentPinner.threads()
 
-    from configuration.comparison            import TrialComparisonConfig
+    from configuration.comparison                    import TrialComparisonConfig
     from pipelines.comparison.trial_collector        import TrialCollector
     from pipelines.comparison.comparison_report      import TrialComparisonReport
     from tools.runtime.config_cli                    import ConfigCli

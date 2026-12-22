@@ -5,7 +5,7 @@ import functools
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import torch
 
 from pipelines.backbone.inference.analysis.run_batch import AnalysisOutcome, AnalysisRun, RunBatch
@@ -30,7 +30,7 @@ class FilterNormalizedDirection:
             flat_w = param.detach().reshape(param.shape[0], -1)
             flat_d = random.reshape(param.shape[0], -1)
 
-            scale  = flat_w.norm(dim=1, keepdim=True) / flat_d.norm(dim=1, keepdim=True).clamp_min(1e-10)
+            scale           = flat_w.norm(dim=1, keepdim=True) / flat_d.norm(dim=1, keepdim=True).clamp_min(1e-10)
             direction[name] = (flat_d * scale).reshape(param.shape)
 
         return direction

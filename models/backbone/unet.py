@@ -53,7 +53,7 @@ class UNet(nn.Module, OutputHeadMixin):
 
     def encode_decode(self, x: torch.Tensor) -> torch.Tensor:
         x, skip_connections = self.encoder(x)
-        x = self.bottleneck(x)
+        x                   = self.bottleneck(x)
         return self.decoder(x, skip_connections[::-1])
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

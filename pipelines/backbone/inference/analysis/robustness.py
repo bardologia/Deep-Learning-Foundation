@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import torch
 
 from pipelines.backbone.inference.analysis.run_batch import AnalysisOutcome, AnalysisRun, RunBatch
@@ -59,8 +59,8 @@ class RobustnessCore:
             values = []
             for _draw in range(draws):
                 def transform(images, sigma=sigma):
-                    jittered = images.clone()
-                    selected = list(range(images.shape[1])) if channels is None else channels
+                    jittered               = images.clone()
+                    selected               = list(range(images.shape[1])) if channels is None else channels
                     jittered[:, selected] += torch.from_numpy(self.rng.normal(0.0, sigma, size=(images.shape[0], len(selected), images.shape[2], images.shape[3])).astype(np.float32))
                     return jittered
 
@@ -95,7 +95,7 @@ class RobustnessCore:
                 channels = self.rng.choice(n_channels, size=n_dropped, replace=False)
 
                 def transform(images, channels=tuple(int(channel) for channel in channels)):
-                    occluded = images.clone()
+                    occluded                    = images.clone()
                     occluded[:, list(channels)] = 0.0
                     return occluded
 

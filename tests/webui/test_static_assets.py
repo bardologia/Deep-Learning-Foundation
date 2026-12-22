@@ -16,7 +16,7 @@ def _loaded_scripts() -> list:
 
 
 def test_every_module_is_loaded_by_the_page_exactly_once():
-    loaded = _loaded_scripts()
+    loaded  = _loaded_scripts()
     on_disk = sorted(path.name for path in JS_DIR.glob("*.js"))
 
     assert sorted(loaded) == on_disk

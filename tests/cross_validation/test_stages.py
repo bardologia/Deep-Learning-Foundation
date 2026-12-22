@@ -214,7 +214,7 @@ def test_training_stage_reuses_completion_written_under_worker_naming(tmp_path, 
 @pytest.mark.dataset
 def test_inference_stage_one_job_per_fold_with_completed_training(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     names   = fold_names(config)
 
     for name in names[:2]:
@@ -234,7 +234,7 @@ def test_inference_stage_one_job_per_fold_with_completed_training(tmp_path, test
 @pytest.mark.dataset
 def test_inference_stage_sees_completion_written_under_worker_naming(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     worker  = FoldTrainingWorker(config=config, run_tag="rt")
 
     trained = worker.fold_run_name(0, None)
@@ -250,8 +250,8 @@ def test_inference_stage_sees_completion_written_under_worker_naming(tmp_path, t
 
 @pytest.mark.dataset
 def test_inference_stage_skips_folds_without_completed_training(tmp_path, test_data_dir):
-    config  = data_config(tmp_path, test_data_dir)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    config = data_config(tmp_path, test_data_dir)
+    stage  = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
 
     interrupted_dir = stage.stage_dir / fold_names(config)[0]
     interrupted_dir.mkdir(parents=True)
@@ -268,7 +268,7 @@ def test_inference_stage_skips_folds_without_completed_training(tmp_path, test_d
 @pytest.mark.dataset
 def test_inference_stage_reuses_run_with_every_split_stamped_on_resume(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir, resume=True)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     name    = fold_names(config)[0]
 
     fold_dir = stage.stage_dir / name
@@ -288,7 +288,7 @@ def test_inference_stage_reuses_run_with_every_split_stamped_on_resume(tmp_path,
 @pytest.mark.dataset
 def test_inference_stage_requeues_run_with_a_missing_split_on_resume(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir, resume=True)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     name    = fold_names(config)[0]
 
     fold_dir = stage.stage_dir / name
@@ -305,7 +305,7 @@ def test_inference_stage_requeues_run_with_a_missing_split_on_resume(tmp_path, t
 @pytest.mark.dataset
 def test_inference_stage_purges_unfinished_stamp_on_resume(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir, resume=True)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     name    = fold_names(config)[0]
 
     fold_dir = stage.stage_dir / name
@@ -325,7 +325,7 @@ def test_inference_stage_purges_unfinished_stamp_on_resume(tmp_path, test_data_d
 @pytest.mark.dataset
 def test_inference_stage_job_command_carries_fold_without_split(tmp_path, test_data_dir):
     config  = data_config(tmp_path, test_data_dir)
-    stage = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    stage   = FoldInferenceStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
     name    = fold_names(config)[0]
 
     mark_complete(stage.stage_dir / name)
@@ -464,8 +464,8 @@ def test_training_stage_reuses_a_completed_unit_found_through_its_manifest(tmp_p
     FoldUnitManifest.write(old, run_tag="rt", unit="old-label_fold_0/seed1", fold_index=0, seed=1, inference_regions={"test": (0, 1, 2, 3)})
     mark_complete(old)
 
-    stage  = FoldTrainingStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
-    worker = FoldTrainingWorker(config=config, run_tag="rt")
+    stage   = FoldTrainingStage(config=config, entry_script=Path("e.py"), run_tag="rt", logger=make_file_logger(tmp_path, "stages_test"))
+    worker  = FoldTrainingWorker(config=config, run_tag="rt")
     planned = worker.fold_run_name(0, 1)
 
     assert stage.unit_dirs == {planned: "old-label_fold_0/seed1"}

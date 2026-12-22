@@ -86,9 +86,9 @@ class StubSystem:
 
 @pytest.fixture
 def schedule(tmp_path):
-    processes = StubProcesses()
-    system    = StubSystem()
-    schedule  = GpuSchedule(StubPaths(tmp_path), WebLogger(), processes, system, StubGuard())
+    processes                    = StubProcesses()
+    system                       = StubSystem()
+    schedule                     = GpuSchedule(StubPaths(tmp_path), WebLogger(), processes, system, StubGuard())
     schedule.settings["enabled"] = True
     return schedule, processes, system
 
@@ -276,7 +276,7 @@ def test_the_move_lands_once_the_probe_answers_again(schedule):
 
 
 def test_charity_donates_nothing_while_the_occupancy_is_unknown(schedule):
-    scheduler, processes, system = schedule
+    scheduler, processes, system  = schedule
     scheduler.settings["charity"] = True
     processes.add_running_fan_out("job1")
     processes.pools["job1"]["gpus"] = [0, 1, 2, 3]
@@ -469,7 +469,7 @@ def test_charity_stays_quiet_while_any_gpu_is_still_free(schedule):
 
 
 def test_charity_never_leaves_a_job_without_a_gpu(schedule):
-    scheduler, processes, system = schedule
+    scheduler, processes, system  = schedule
     scheduler.settings["charity"] = True
     processes.add_running_fan_out("job1")
     processes.pools["job1"]["gpus"] = [1]
@@ -575,7 +575,7 @@ def test_a_second_bounce_during_the_nap_gets_nothing(schedule):
 
 
 def test_a_phase_cross_during_the_nap_keeps_the_gift_out(schedule):
-    scheduler, processes, system = schedule
+    scheduler, processes, system  = schedule
     scheduler.settings["charity"] = True
     processes.add_running_fan_out("job1")
     processes.pools["job1"]["gpus"] = [2, 3]

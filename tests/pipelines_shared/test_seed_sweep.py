@@ -14,16 +14,16 @@ from tools.runtime.completion             import CompletionMarker
 
 @dataclass
 class _Config:
-    run_name        : str | None = None
-    resume          : bool       = True
-    resume_from     : str        = ""
-    seed            : int        = 0
-    seeds           : list[int]  = field(default_factory=list)
-    logdir          : Path       = Path("/logs")
-    gpus            : list[int]  = field(default_factory=lambda: [0, 1])
-    gpus_file       : str        = ""
-    poll_interval_s : float      = 5.0
-    infer_after     : bool       = False
+    run_name        : str | None      = None
+    resume          : bool            = True
+    resume_from     : str             = ""
+    seed            : int             = 0
+    seeds           : list[int]       = field(default_factory=list)
+    logdir          : Path            = Path("/logs")
+    gpus            : list[int]       = field(default_factory=lambda: [0, 1])
+    gpus_file       : str             = ""
+    poll_interval_s : float           = 5.0
+    infer_after     : bool            = False
     training        : SimpleNamespace = field(default_factory=lambda: SimpleNamespace(resume=False))
     inference       : SimpleNamespace = field(default_factory=lambda: SimpleNamespace(split="test"))
 
@@ -172,7 +172,7 @@ def test_fresh_fanout_jobs_keep_naming_their_runs(tmp_path):
 def test_run_records_the_sweep_configuration(tmp_path):
     import json
 
-    scheduler = _scheduler(tmp_path)
+    scheduler                  = _scheduler(tmp_path)
     scheduler.stage._run_queue = lambda jobs: [{"name": job.name, "gpu": 0, "status": "DONE", "returncode": 0, "duration_s": 60.0, "log_file": str(job.log_path)} for job in jobs]
     scheduler.run()
 
@@ -399,7 +399,7 @@ def test_run_raises_when_a_seed_fails(tmp_path):
 def test_fresh_launch_into_a_root_holding_seed_runs_warns(tmp_path):
     _complete_seed(tmp_path / "label_exp", 3)
 
-    scheduler = _scheduler(tmp_path)
+    scheduler                  = _scheduler(tmp_path)
     scheduler.stage._run_queue = _done
     scheduler.run()
 

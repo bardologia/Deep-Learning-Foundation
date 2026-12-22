@@ -23,7 +23,7 @@ class RunReportLocator:
 
     def locate(self) -> List[Path]:
         inference_dir = self.config.inference_directory
-        reports = self._report_paths(inference_dir)
+        reports       = self._report_paths(inference_dir)
         if self.config.latest_only:
             return [reports[-1]]
         return reports

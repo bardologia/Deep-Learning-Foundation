@@ -33,7 +33,7 @@ def test_run_name_encodes_model_loss_kind_augmentation_and_seed(config, test_dat
 def test_training_worker_trains_with_the_configured_batch_size(config, test_data_dir, monkeypatch):
     from pipelines.benchmark.workers import TrainingWorker
 
-    config.paths.dataset_path = test_data_dir
+    config.paths.dataset_path    = test_data_dir
     config.training.train_rows   = (1000, 1400)
     config.training.val_rows     = (1400, 1700)
     config.training.test_rows    = (1700, 2000)

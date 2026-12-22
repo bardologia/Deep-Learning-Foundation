@@ -160,7 +160,7 @@ class LinkNet(nn.Module, OutputHeadMixin):
 
     def encode_decode(self, x: torch.Tensor) -> torch.Tensor:
         original_input = x
-        x = self.initial_conv(x)
+        x              = self.initial_conv(x)
 
         encoder_outputs: list[torch.Tensor] = []
         for encoder_stage in self.encoder_stages:

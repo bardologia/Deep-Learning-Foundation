@@ -406,7 +406,7 @@ def test_collector_marks_a_fold_partial_and_names_the_seed_that_did_not_finish(t
     names   = ["fold_0/seed1", "fold_0/seed2"]
     run_dir = build_run_dir(tmp_path, names, {})
 
-    results = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
+    results              = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
     results[1]["status"] = "FAILED"
     FileIO.save_json(results, run_dir / "pipeline" / "training_results.json")
 
@@ -479,7 +479,7 @@ def test_collector_names_a_metric_non_finite_in_every_fold_once_per_split(tmp_pa
 def test_collector_keeps_the_training_result_of_a_unit_in_a_renamed_directory(tmp_path):
     run_dir = build_run_dir(tmp_path, ["fold_0/seed1", "fold_1/seed1"], {})
 
-    results = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
+    results            = FileIO.load_json(run_dir / "pipeline" / "training_results.json")
     results[0]["name"] = "unet_fold_0/seed1"
     FileIO.save_json(results, run_dir / "pipeline" / "training_results.json")
 

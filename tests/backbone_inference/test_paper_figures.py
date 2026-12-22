@@ -94,8 +94,8 @@ def test_pack_uses_latest_completed_inference_stamp(tmp_path):
     (val / "pointwise").mkdir()
     (val / "pointwise" / "error.png").write_bytes(b"png-val")
 
-    out     = tmp_path / "figures"
-    config  = _config(tmp_path / "runs", out, ["run_a"])
+    out             = tmp_path / "figures"
+    config          = _config(tmp_path / "runs", out, ["run_a"])
     config.patterns = ["pointwise/*.png"]
 
     logger = RecordingLogger()

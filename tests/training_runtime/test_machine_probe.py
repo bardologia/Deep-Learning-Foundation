@@ -11,7 +11,7 @@ import pytest
 
 import tools.runtime.machine_probe as probe_module
 from tools.runtime.machine_probe import MachineProbe
-from unittest.mock import Mock
+from unittest.mock               import Mock
 
 PROBE_SCRIPT = Path(probe_module.__file__)
 

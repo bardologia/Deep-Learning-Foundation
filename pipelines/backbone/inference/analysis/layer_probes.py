@@ -4,7 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy             as np
 import torch
 
 from pipelines.backbone.inference.analysis.run_batch import AnalysisOutcome, AnalysisRun, RunBatch
@@ -177,11 +177,11 @@ class LayerProbeCore:
         return scores
 
     def collect(self, batches: list[tuple[torch.Tensor, np.ndarray, np.ndarray]]) -> dict:
-        store: dict[str, list]  = {layer: [] for layer in self.layers}
-        widths: dict[str, int]  = {}
-        dropped: dict[str, str] = {}
-        input_chunks            = []
-        target_chunks           = {target: [] for target in self.target_names}
+        store         : dict[str, list] = {layer: [] for layer in self.layers}
+        widths        : dict[str, int]  = {}
+        dropped       : dict[str, str]  = {}
+        input_chunks  = []
+        target_chunks = {target: [] for target in self.target_names}
 
         recorder = ActivationRecorder(self.model)
         recorder.attach_store(self.layers)
@@ -383,7 +383,7 @@ class LayerProbeRun(AnalysisRun):
             doc.table(dropped_table)
 
         doc.heading("Baselines and controls", level=2)
-        baseline = results["input_baseline"]
+        baseline      = results["input_baseline"]
         control_table = MarkdownTable(("Target", "Input-pixel R²", "Shuffled control", "Control layer"))
         for target in run.target_channels:
             base    = baseline["scores"][target]

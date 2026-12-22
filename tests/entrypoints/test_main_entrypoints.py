@@ -231,7 +231,7 @@ def test_compare_runs_exposes_main_callable(main_on_path, frozen_env):
 def _comparison_config(base, run_tag=None):
     from configuration.comparison import ComparisonEntryConfig
 
-    config = ComparisonEntryConfig(run_tag=run_tag)
+    config                    = ComparisonEntryConfig(run_tag=run_tag)
     config.paths.log_base_dir = str(base)
 
     return config
@@ -265,7 +265,7 @@ def test_compare_runs_refuses_to_guess_among_custom_tags(main_on_path, frozen_en
 @pytest.mark.parametrize("name", CLI_MODULES)
 def test_entry_config_constructs_from_defaults(name):
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     config = config_class()
 
@@ -275,7 +275,7 @@ def test_entry_config_constructs_from_defaults(name):
 @pytest.mark.parametrize("name", CLI_MODULES)
 def test_config_cli_builds_parser_for_entry_config(name):
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     cli = ConfigCli(config_class(), description=f"{name} cli")
 
@@ -285,7 +285,7 @@ def test_config_cli_builds_parser_for_entry_config(name):
 @pytest.mark.parametrize("name", CLI_MODULES)
 def test_config_cli_help_config_exits_zero(name):
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     cli = ConfigCli(config_class())
 
@@ -298,7 +298,7 @@ def test_config_cli_help_config_exits_zero(name):
 @pytest.mark.parametrize("name", CLI_MODULES)
 def test_config_cli_apply_no_args_returns_unmodified_config(name):
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     config = config_class()
     result = ConfigCli(config).apply([])
@@ -309,7 +309,7 @@ def test_config_cli_apply_no_args_returns_unmodified_config(name):
 @pytest.mark.parametrize("name", CLI_MODULES)
 def test_config_cli_refuses_an_unknown_override(name):
     module_path, class_name = ENTRY_CONFIGS[name]
-    config_class = getattr(importlib.import_module(module_path), class_name)
+    config_class            = getattr(importlib.import_module(module_path), class_name)
 
     with pytest.raises(SystemExit) as excinfo:
         ConfigCli(config_class()).apply(["--not-a-real-flag", "1"])

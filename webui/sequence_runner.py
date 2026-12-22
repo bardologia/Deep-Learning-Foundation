@@ -122,7 +122,7 @@ class SequenceRunner:
                 return {"ok": False, "error": "sequence is not running"}
 
             state["status"] = "stopped"
-            running = []
+            running         = []
             for block in state["blocks"].values():
                 if block["status"] in ("running", "launching"):
                     if block["job_id"]:
@@ -380,7 +380,7 @@ class SequenceRunner:
                 status = self._job_status(chain["job_id"])
                 if status in self.ENDED_OK:
                     chain["job_id"] = None
-                    chain["step"] += 1
+                    chain["step"]  += 1
                 elif status in self.ENDED_BAD:
                     block_state["status"] = "finalize_failed"
                     block_state["error"]  = f"finalize step '{chain['steps'][chain['step']]}' job {chain['job_id']} ended as {status}"
@@ -410,7 +410,7 @@ class SequenceRunner:
                 pred_states = [state["blocks"][pred]["status"] for pred in block["predecessors"]]
                 if any(pred in ("failed", "skipped") for pred in pred_states):
                     block_state["status"] = "skipped"
-                    changed = True
+                    changed               = True
                     continue
 
                 if any(pred not in ("done", "bypassed", "finalizing", "finalize_failed") for pred in pred_states):
@@ -418,7 +418,7 @@ class SequenceRunner:
 
                 if block["skip"] or block_id in state["bypass"]:
                     block_state["status"] = "bypassed"
-                    changed = True
+                    changed               = True
                     continue
 
                 if block["checkpoint"] and block_id not in self.released[sequence_id]:

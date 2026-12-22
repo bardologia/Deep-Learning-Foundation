@@ -22,7 +22,7 @@ from configuration.diagnostics              import ReportCollectionEntryConfig, 
 from configuration.inference                import BackboneInferenceEntryConfig
 from configuration.training                 import BackboneEntryConfig
 from configuration.tuning.general           import TuningEntryConfig
-from tests.webui.conftest import WEBUI_ROOT
+from tests.webui.conftest                   import WEBUI_ROOT
 
 _TRAINING_PAGES = [
     ("train_backbone", BackboneEntryConfig),
@@ -188,7 +188,7 @@ def test_an_arch_panel_reading_an_unknown_model_field_is_rejected():
     layout = engine._expand("train_backbone")
     leaves = [{"path": path} for path, _value in ConfigCli._leaves(BackboneEntryConfig())]
 
-    panel = next(panel for section in layout["sections"] for panel in section["panels"] if panel.get("panel") == "arch_overrides")
+    panel              = next(panel for section in layout["sections"] for panel in section["panels"] if panel.get("panel") == "arch_overrides")
     panel["modelFrom"] = "no_such_field"
 
     with pytest.raises(LayoutError):

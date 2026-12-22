@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import torch
-import torch.nn as nn
+import torch.nn            as nn
 import torch.nn.functional as functional
 
 from configuration.architectures import FPNNetConfig
@@ -45,7 +45,7 @@ class FPNNet(nn.Module, OutputHeadMixin):
 
         self.encoder_blocks    = nn.ModuleList()
         self.downsample_layers = nn.ModuleList()
-        channels = config.in_channels
+        channels               = config.in_channels
         for index, feature_size in enumerate(feature_sizes):
             self.downsample_layers.append(nn.Identity() if index == 0 else nn.MaxPool2d(kernel_size=2))
             self.encoder_blocks.append(

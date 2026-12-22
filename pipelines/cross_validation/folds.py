@@ -62,7 +62,7 @@ class FoldPlanner:
 
     def _run_region(self, run: tuple[int, int]) -> CropRegion:
         first_block, last_block = run
-        row_start, row_end = self._trim(self.blocks[first_block][0], self.blocks[last_block][1])
+        row_start, row_end      = self._trim(self.blocks[first_block][0], self.blocks[last_block][1])
         return CropRegion(row_start, row_end, 0, self.cols)
 
     def _block_region(self, block_index: int) -> CropRegion:

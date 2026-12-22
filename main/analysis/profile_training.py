@@ -17,7 +17,7 @@ def main() -> None:
     EnvironmentPinner.gpu(args.gpu, expandable_segments=True)
     EnvironmentPinner.threads()
 
-    from configuration.diagnostics              import TrainingProfileEntryConfig
+    from configuration.diagnostics             import TrainingProfileEntryConfig
     from pipelines.backbone.training.profiling import TrainingProfilePipeline
     from tools.monitoring.logger               import Logger
     from tools.runtime.config_cli              import ConfigCli

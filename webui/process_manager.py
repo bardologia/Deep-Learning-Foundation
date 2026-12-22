@@ -697,10 +697,10 @@ class ProcessManager:
             name = args[index][2:]
             if index + 1 < len(args) and not args[index + 1].startswith("--"):
                 overrides[name] = args[index + 1]
-                index += 2
+                index          += 2
             else:
                 overrides[name] = "True"
-                index += 1
+                index          += 1
         return overrides
 
     def _pid_log_path(self, pid: int) -> Path | None:

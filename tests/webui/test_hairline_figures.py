@@ -23,8 +23,8 @@ def _project_figures() -> set[str]:
 
 
 def _view_sources() -> dict[str, str]:
-    skip  = {PROJECT.name, "hairline_figure.js"}
-    texts = {path.name: path.read_text() for path in JS_DIR.glob("*.js") if path.name not in skip}
+    skip              = {PROJECT.name, "hairline_figure.js"}
+    texts             = {path.name: path.read_text() for path in JS_DIR.glob("*.js") if path.name not in skip}
     texts[INDEX.name] = INDEX.read_text()
     return texts
 

@@ -12,8 +12,8 @@ from finalize_chain  import FinalizeChain
 from sequence_runner import SequenceRunner
 
 from configuration.diagnostics import ReportMailEntryConfig
-from sequence_store     import SequenceStore
-from web_logger         import WebLogger
+from sequence_store            import SequenceStore
+from web_logger                import WebLogger
 
 from tests.webui.test_sequence_store import LEAVES, FakeResolver, SequencePaths, _block, _definition, decision_engine
 
@@ -271,10 +271,10 @@ def test_clear_state_refuses_active_then_clears_a_stopped_sequence(rig):
 
 
 def test_the_runner_lock_is_released_while_a_block_launches(tmp_path):
-    store     = SequenceStore(SequencePaths(tmp_path), WebLogger(), decision_engine())
-    processes = FakeProcesses()
-    launcher  = LockProbingLauncher(processes)
-    runner    = SequenceRunner(store, processes, launcher, FakeResolver(LEAVES), FakeNotifier(), WebLogger())
+    store           = SequenceStore(SequencePaths(tmp_path), WebLogger(), decision_engine())
+    processes       = FakeProcesses()
+    launcher        = LockProbingLauncher(processes)
+    runner          = SequenceRunner(store, processes, launcher, FakeResolver(LEAVES), FakeNotifier(), WebLogger())
     launcher.runner = runner
 
     runner.start_sequence(_saved(store, [_block("a1")]))
@@ -283,10 +283,10 @@ def test_the_runner_lock_is_released_while_a_block_launches(tmp_path):
 
 
 def test_a_stop_landing_mid_launch_stops_the_job_it_started(tmp_path):
-    store     = SequenceStore(SequencePaths(tmp_path), WebLogger(), decision_engine())
-    processes = FakeProcesses()
-    launcher  = StoppingLauncher(processes)
-    runner    = SequenceRunner(store, processes, launcher, FakeResolver(LEAVES), FakeNotifier(), WebLogger())
+    store                = SequenceStore(SequencePaths(tmp_path), WebLogger(), decision_engine())
+    processes            = FakeProcesses()
+    launcher             = StoppingLauncher(processes)
+    runner               = SequenceRunner(store, processes, launcher, FakeResolver(LEAVES), FakeNotifier(), WebLogger())
     launcher.runner      = runner
     sequence_id          = _saved(store, [_block("a1")])
     launcher.sequence_id = sequence_id

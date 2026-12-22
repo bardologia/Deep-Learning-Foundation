@@ -15,7 +15,7 @@ def test_trial_callback_reports_intermediate_value(fake_logger):
     study = optuna.create_study(direction="minimize")
     trial = study.ask()
 
-    trainer = TrialTrainer.__new__(TrialTrainer)
+    trainer        = TrialTrainer.__new__(TrialTrainer)
     trainer._trial = trial
     trainer.logger = fake_logger
 
@@ -52,7 +52,7 @@ def test_trial_callback_no_prune_without_pruner(fake_logger):
     study = optuna.create_study(direction="minimize", pruner=optuna.pruners.NopPruner())
     trial = study.ask()
 
-    trainer = TrialTrainer.__new__(TrialTrainer)
+    trainer        = TrialTrainer.__new__(TrialTrainer)
     trainer._trial = trial
     trainer.logger = fake_logger
 
@@ -65,7 +65,7 @@ def test_trial_callback_prunes_on_bad_intermediate(fake_logger):
     study  = optuna.create_study(direction="minimize", pruner=pruner)
     trial  = study.ask()
 
-    trainer = TrialTrainer.__new__(TrialTrainer)
+    trainer        = TrialTrainer.__new__(TrialTrainer)
     trainer._trial = trial
     trainer.logger = fake_logger
 
@@ -80,7 +80,7 @@ def test_trial_callback_keeps_trial_under_threshold(fake_logger):
     study  = optuna.create_study(direction="minimize", pruner=pruner)
     trial  = study.ask()
 
-    trainer = TrialTrainer.__new__(TrialTrainer)
+    trainer        = TrialTrainer.__new__(TrialTrainer)
     trainer._trial = trial
     trainer.logger = fake_logger
 
